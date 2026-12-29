@@ -50,4 +50,7 @@ To compare the solution with the challenge, and replay the proof apart from the 
   is okay!" It took 19 minutes on one thread, on a busy machine, and 3.4 GB.
 - **A second kernel.** `con-ron`, run by itself on an export of the proof, accepts all 46,651 declarations, those of Mathlib that are used included, in
   5 minutes with four threads and 2.2 GB. It was not run through the comparator.
+- **The registry's check.** Palomar's own workflow, in `full` mode at its commit `e6254ae`, passed on GitHub for commit `a984c93` on 2026-12-30, in 15 minutes
+  ([run](https://github.com/mryellow/closed-worm-cover/actions/runs/52535339416)). It fails unless its comparator, with Lean's kernel, and `con-ron` both accept. Its
+  report can be downloaded only when signed in to GitHub, and has not been read, so any warnings in it are not known here.
 - **Deviations.** The design's lists are written for the kernel with their neighbours on the disc left out, as `docs/0005` §7 says. Nothing else differs.

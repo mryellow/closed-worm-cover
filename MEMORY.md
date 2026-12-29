@@ -20,5 +20,5 @@ Numbered gaps. Numbers are never reused; a closed item stays, marked closed, wit
    the result is published it needs a place of its own.
 9. **Open.** The Lean proof (`docs/0006_LEAN_RESULT.md`) stops at 0.1004. The authors of the 2020 paper give numerical evidence that its three
    curves cannot go significantly beyond 0.10044. More needs a second rectangle or a square. With one square, 0.1010 took forty times the boxes in the older search.
-10. **Open.** Nothing has been submitted to the Palomar registry. It asks for its own workflow to pass first, and for the owner to
-   confirm how they stand to the work. The author's name in `lean/formalization.yaml` is the one of the owner's earlier project.
+10. **Open.** Nothing has been submitted to the Palomar registry. Its own workflow passed on GitHub for commit
+   `a984c93` (`docs/0006_LEAN_RESULT.md`). Still to do: read that run's report for warnings, and the owner confirms how they stand to the work. The author's name in `lean/formalization.yaml` is the one of the owner's earlier project.
