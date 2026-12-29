@@ -1,6 +1,6 @@
 ---
 title: A proof in Lean that every convex cover has area more than 0.1004
-status: Canonical
+status: Implemented
 date: 2026-12-29
 ---
 
