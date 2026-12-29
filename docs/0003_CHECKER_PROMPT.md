@@ -17,7 +17,8 @@ Implements `docs/0002`, which rests on `docs/0001`. Numbers are in units of u = 
 | The search that writes certificates | `search/`, from `spikes/0003-certificate` | no |
 
 The table is the file as it stands, with SHA-256 `19d293cc35a55c1500bcfe3cbab1706d0c4ec98de17a68d54e8d9a42dc659753`. It has
-96 ASCII lines `x y`, each ended by one newline, with a leading `-` where a number is negative. Line i, from 0, is point i, near angle 2πi/96.
+96 ASCII lines `x y`, each ended by one newline, with a leading `-` where a number is negative. Line i, from 0, is point i, near angle 2πi/96. The hash is for the reader: the checker
+does not test it, and tests every point instead.
 
 The checker is written by someone who reads `docs/0001`, `docs/0002` and this document, and not `search/` or `spikes/`.
 
@@ -86,7 +87,7 @@ A test that samples counts what it compared, and fails if that is none.
 | **K3** | A list with a product that is positive at the centre and not over the box is refused | Condition 2 is tested only at the centre |
 | **K4** | A small certificate that is accepted is refused after any of: a byte of `tree` or a part left out, or one added at the end; a part missing; an extra file; weights adding to one unit less; an odd half-width halved; a part named inside a part | Each test is left out in turn |
 | **K5** | Sine and cosine are within κ of a calculation to 60 digits, over the whole range of angles; every turned vertex is within ε | The sums are cut to five terms; the rounding of a vertex is always down by 2 units |
-| **K6** | A start with U too small by one part in 1,000 is refused; so is a U that breaks U_b + abs(v) ≤ 0.6; so is a point of the table outside the disc | Each test is left out in turn |
+| **K6** | A start with U too small by one part in 1,000 is refused; so is a U that breaks U_b + abs(v) ≤ 0.6; so is a table with one point outside the disc | Each test is left out in turn |
 
 ## 5. The search
 

@@ -31,7 +31,7 @@ fn main() {
     std::fs::write(dir.join("tree"), &tree).unwrap();
     let (next, done, bytes, stop) = (AtomicUsize::new(0), AtomicUsize::new(0), AtomicU64::new(tree.len() as u64), AtomicBool::new(false)); let name = |i: usize| dir.join(format!("part-{i}"));
     std::thread::scope(|s| {
-        for k in 0..thr { let (p, parts, next, done, bytes, stop, boxes, name) = (&p, &parts, &next, &done, &bytes, &stop, &boxes, &name); let tmp = dir.with_extension(format!("tmp{k}"));
+        for k in 0..thr { let (p, parts, next, done, bytes, stop, boxes, name, old) = (&p, &parts, &next, &done, &bytes, &stop, &boxes, &name, &old); let tmp = dir.with_extension(format!("tmp{k}"));
             s.spawn(move || { let (mut w, mut ids, mut out, mut st) = (Work::default(), vec![], vec![], vec![]);
             loop { let i = next.fetch_add(1, Relaxed); if i >= parts.len() || stop.load(Relaxed) { break; } let i = i * 7919 % parts.len(); // spread, so that progress is even
                 if old.is_some() { if let Ok(m) = std::fs::metadata(name(i)) { bytes.fetch_add(m.len(), Relaxed); done.fetch_add(1, Relaxed); continue; } }
