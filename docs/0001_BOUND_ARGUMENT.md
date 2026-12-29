@@ -25,9 +25,9 @@ The mathematics by which a finished search over placements bounds the area of ev
 
 ## 2. The claim
 
-Let r = 1/(2π). D is the closed disc of radius r. B_1 is the segment of length 1/2. B_2, .., B_n are convex polygons of perimeter 1, each
-with a mirror line through its origin, and with the origin inside. Each is bounded by a closed curve of length 1; the segment is traversed
-twice.
+Let r = 1/(2π). D is the closed disc of radius r. B_1 is the segment of length 1/2, with its origin at its midpoint. B_2, .., B_n are
+convex polygons of perimeter 1, each with a mirror line through its origin, and with the origin inside; the origin of a rectangle is
+its centre. Each is bounded by a closed curve of length 1; the segment is traversed twice.
 
 **Claim.** If the convex hull of D, B_1, .., B_n has area more than A however they are placed, every convex cover has area more than A.
 
@@ -52,7 +52,7 @@ Move the picture so that D is centred at 0, then turn it so that B_1 is horizont
 
   e(s) = r₀²(π/2 + r₀/s) + r₀√(s² − r₀²).
 
-  So if U_b satisfies e(√(U_b² + m_b²)) > A, every placement with |t_b| ≥ U_b has a hull of area more than A, and only |t_b| < U_b
+  So if U_b ≥ 0 satisfies e(√(U_b² + m_b²)) > A, every placement with |t_b| ≥ U_b has a hull of area more than A, and only |t_b| < U_b
   has to be searched.
 
 The placements left lie in one box: 0 ≤ x, y ≤ U_1 for B_1, and −U_b ≤ x, y ≤ U_b with the angles above for the others.

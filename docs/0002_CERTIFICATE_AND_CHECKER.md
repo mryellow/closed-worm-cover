@@ -37,12 +37,15 @@ A length, a coordinate, a sine or cosine, and an angle in radians is a whole num
 exact, in units of 2^-80. Any value that is not exact is an upper or a lower bound, whichever makes the box harder to close. A
 whole-number overflow refuses the certificate.
 
+For π the checker uses 3.14159 as a lower bound and 3.1415926536 as an upper bound. Both follow from π = 16 arctan(1/5) − 4 arctan(1/239)
+and the alternating series of arctan.
+
 | Thing | Value |
 |---|---|
 | r₀ of `docs/0001` §3 | 174,992,710,000 units. This is less than r because 2 × 3.1415926536 × 174,992,710,000 < 2^40 |
 | Fixed points of D | a table of 96 whole-number points, each tested to satisfy x² + y² ≤ r₀² |
 | B_1 | vertices (±2^38, 0), so its length is 1/2 |
-| Other bodies | rectangles with half-sides a and 2^38 − a, 0 < a < 2^38, so the perimeter is exactly 1 |
+| Other bodies | rectangles about their centres, with half-sides a and 2^38 − a, 0 < a < 2^38, so the perimeter is exactly 1 |
 | Turned vertex ṽ | from the sums of `docs/0001` §8, taken far enough that κ ≤ u, and rounded to the nearest unit. |v| < 0.26, so ε = 2u |
 
 ## 4. The certificate
@@ -57,9 +60,9 @@ It holds no coordinates of boxes, no widths and no areas. The checker works them
 
 ## 5. What the checker accepts
 
-**The start.** For each body, e(√(U_b² + m_b²)) > A, with 3.14159 for the π in e, and U_b + |v| ≤ 0.6 for every vertex v. The starting box
-is that of `docs/0001` §3, with half-width H_b for the angles: a constant, at least π/4 for a square and at least π/2 for any other
-rectangle. Its centre and half-widths are whole numbers of units.
+**The start.** For each body, U_b ≥ 0, e(√(U_b² + m_b²)) > A, with the lower bound for the π in e, and U_b + |v| ≤ 0.6 for every vertex
+v. The starting box is that of `docs/0001` §3, with half-width H_b for the angles: a constant, at least π/4 for a square and at least
+π/2 for any other rectangle by the upper bound of π. Its centre and half-widths are whole numbers of units.
 
 **A halved box.** The half-width of its variable is even. The halves are worked out from the box.
 
