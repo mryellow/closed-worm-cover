@@ -51,7 +51,7 @@ half-width U. Its angle has centre 0 and half-width 863,554,764,800 if a = 2^37,
 | First byte | Then | Meaning |
 |---|---|---|
 | i, less than the number of variables | two trees | halve variable i. The first tree is for the half with the smaller values |
-| 0x7F | nothing | a part. Allowed only in `tree`. The parts are numbered 0, 1, 2, .. in the order in which they occur there, and part n is the file `part-n`, n in decimal |
+| 0x7F | nothing | a part. Allowed only in `tree`. The parts are numbered 0, 1, 2, .. in the order in which they occur there, and part n is the file `part-n`, n in decimal with no leading zero |
 | 0x80 + m, 1 ≤ m ≤ 32 | m polygons | closed |
 
 A polygon is its weight less 1, as two bytes, low byte first; the number of its items, one byte, at least 1; and its items. An item is
