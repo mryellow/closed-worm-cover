@@ -4,3 +4,4 @@
 - **Round 1** (`20261229-009`): 0/2/1. The table of the disc's points is fixed by its hash, K5 plants a fault that must show, and the printed
   decimal has ten places. K1 compares with the lists' own area.
 - **Round 2** (`20261229-010`): 0/1/0. The hash of the table is for the reader, and the checker tests the points.
+- **Round 3** (`20261229-011`): 0/1/0, declined. Why two checkers may round a vertex differently is in §7.
