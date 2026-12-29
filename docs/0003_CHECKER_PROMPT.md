@@ -111,3 +111,4 @@ A width w is the half-side a nearest to 2^39 w.
 - The table of the disc's points is a file and not a formula, so that the search and the checker cannot differ by a rounding.
 - The count of Taylor terms and the rounding of a turned vertex are left to the checker, within κ and ε. Two checkers may place a vertex a unit
   apart, and each is right in what it accepts, because Lemma 2 of `docs/0001` holds for both.
+- The checker's line is for a person to read, so R1 fixes what it says and not its form. A program goes by the exit code.
