@@ -8,3 +8,5 @@
 - **Round 4** (`20261229-012`): 0/1/1. K1 takes the lists on the rounded bodies. The search leaves its gap in the products too.
 - **Round 5** (`20261229-013`): 0/1/0. Names of parts have no leading zero.
 - **Round 6** (`20261229-014`): 0/0/1, declined. Why the form of the printed line is free is in §7.
+- **Round 7** (`20261229-015`): 0/0/0.
+- **Round 8** (`20261229-016`): 0/0/0, confirming. Canonical. No rule cost more than it caught.

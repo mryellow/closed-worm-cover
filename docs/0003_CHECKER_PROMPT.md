@@ -1,6 +1,6 @@
 ---
 title: Implementation prompt for the certificate and its checker
-status: Draft
+status: Canonical
 date: 2026-12-29
 ---
 

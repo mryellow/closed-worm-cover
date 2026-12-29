@@ -15,5 +15,4 @@ Numbered gaps. Numbers are never reused; a closed item stays, marked closed, wit
    (arXiv:2612.07404) still gives 0.1 as the bound and credits the 2020 paper. Ask the 2020 authors
    before claiming a record.
 6. **Closed** 2026-12-29: the review loop of the other projects is set up in `WORKFLOW.md`, by the owner's direction.
-7. **Open.** `docs/0003_CHECKER_PROMPT.md` lacks the layout of the files, and has not been reviewed. `docs/0001` and `docs/0002`,
-   which it rests on, are Canonical.
+7. **Closed** 2026-12-29: `docs/0003_CHECKER_PROMPT.md` has the layout of the files and is Canonical.
