@@ -1,6 +1,6 @@
 ---
 title: Why a finished search is a lower bound
-status: Draft
+status: Canonical
 date: 2026-12-29
 ---
 

@@ -50,7 +50,7 @@ and the alternating series of arctan.
 
 ## 4. The certificate
 
-- **Head.** A; the half-side a of each rectangle; and U_b for each body. All are in units of u.
+- **Head.** A, which for a decimal target is the next whole number of units above it; the half-side a of each rectangle; and U_b for each body. All are in units of u.
 - **Tree.** For each box, in depth-first order, one of: the variable to halve; closed; or the name of a part. A part is a file of its own
   that holds the tree under that box, so that parts can be checked at the same time.
 - **Closed box.** One or more polygons, each a weight in units of 2^-16 and a list. An item of a list is a vertex of a body or one of the fixed
@@ -78,9 +78,9 @@ prints that every convex cover has area more than A, with the shapes. Anything e
 
 ## 6. Observations relied on
 
-- A certificate for two rectangles and a square at 0.1023 is about 0.5 GB, so it can be kept and published. No variable was halved more
-  than 10 times: `spikes/0003-certificate`.
-- That target closes in floating point: `spikes/0002-better-shapes`.
+- By sampled estimate, a certificate for two rectangles and a square near 0.1023 is about 0.5 GB, small enough to keep and publish. In the
+  samples no variable was halved more than 10 times: `spikes/0003-certificate`.
+- The search for those shapes finishes at 0.1023 in floating point: `spikes/0002-better-shapes`.
 
 ## 7. Provenance
 
