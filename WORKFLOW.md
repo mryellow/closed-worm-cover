@@ -368,7 +368,7 @@ population exists in this project, naming that population.
 ---
 
 
-## Acceptance criteria: something-useful
+## Acceptance criteria: closed-worm-cover
 
 Goal: a lower bound that a stranger can check, trusting only a short argument and a small program.
 
