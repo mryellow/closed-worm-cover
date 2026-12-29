@@ -13,6 +13,8 @@ A cover must contain a copy of each curve, so the least hull area of a few chose
 bound. The 2020 result used a circle, a segment and a rectangle. This repo uses two rectangles and a square in place of the one, and
 searches with sharper bounds.
 
+![The five curves, and the tightest arrangement of them that was found](docs/images/geometry.svg)
+
 The search is not trusted. It writes a certificate, and a separate program in whole numbers checks it.
 
 | Read | For |
