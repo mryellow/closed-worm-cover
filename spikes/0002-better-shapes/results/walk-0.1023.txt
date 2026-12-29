@@ -1,0 +1,5 @@
+  going on from 61144 finished parts
+  the 4 parts left split into 65328
+  60 s: 36626 of 65328 parts, 184165117 boxes
+CLOSED 0.1023 r:0.1168 r:0.1777 r:0.25: 186693121 boxes, last run 125.5 s on 8 threads, share of the starting box covered 1.000000000000
+exit 0

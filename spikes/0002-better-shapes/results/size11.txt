@@ -1,0 +1,2 @@
+sharp th 0.1015 cap 60000 seed 1: boxes 5.527e7 depth 64 closed visited 1898689 166.37 us/box/thread -> 9.195e3 thread-s = 0.009 days on 12 threads
+sharp th 0.102 cap 60000 seed 1: boxes 9.240e7 depth 73 closed visited 2093715 166.18 us/box/thread -> 1.535e4 thread-s = 0.015 days on 12 threads
