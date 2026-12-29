@@ -68,8 +68,8 @@ pub fn read_head(text: &str, disc: Placed) -> Result<Start, Reason> {
     if again != text || ![2, 4, 6].contains(&sides.len()) {
         return Err("the head does not have the form of docs/0003 §2");
     }
-    if found.iter().any(|n| !(1..ONE).contains(n)) {
-        return Err("a number of the head is 0 or not less than 2^40");
+    if found.iter().any(|n| !(0..ONE).contains(n)) {
+        return Err("a number of the head is not from 0 to 2^40 - 1");
     }
     if reach % 2 != 0 {
         return Err("the segment's U is odd");
@@ -92,8 +92,8 @@ pub fn read_head(text: &str, disc: Placed) -> Result<Start, Reason> {
     for pair in sides.chunks_exact(2) {
         let (a, reach) = (pair[0], pair[1]);
         let b = QUARTER - a;
-        if b <= 0 {
-            return Err("a rectangle's half-side is not less than 2^38");
+        if a <= 0 || b <= 0 {
+            return Err("a rectangle's half-side is not between 0 and 2^38");
         }
         let corners = vec![Point { x: a, y: b }, Point { x: -a, y: b }, Point { x: -a, y: -b }, Point { x: a, y: -b }];
         test_reach(*target, reach, &corners)?;

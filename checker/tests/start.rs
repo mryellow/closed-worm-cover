@@ -100,14 +100,13 @@ fn a_head_with_a_wrong_form_is_refused() {
         head(0.1, u, ONE / 4 + 5, u),
         head(0.1, u, ONE, u),
         head(0.1, u + 1, units(SIDE), u),
-        head(0.0, u, units(SIDE), u),
         head(0.1, u, units(SIDE), 0),
         head(0.1, ONE, units(SIDE), u),
     ] {
         assert!(answer(&bad) != "", "accepted: a head with a wrong form: {bad:?}");
         compared += 1;
     }
-    assert_eq!(compared, 19);
+    assert_eq!(compared, 18);
     assert_eq!(answer(&(good.clone() + &line.repeat(2))), "");
 }
 

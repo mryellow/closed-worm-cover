@@ -128,3 +128,16 @@ fn a_bound_that_is_not_more_than_a_is_refused() {
     assert!(!accepts, "accepted: a bound less than A");
     assert!(line.contains("the bound of a closed box is not more than A") && !good.parts.is_empty(), "{line}");
 }
+
+/// docs/0002 §5 allows U = 0. The points of the disc alone close the box of width 0.
+#[test]
+fn a_reach_of_zero_is_allowed_and_a_width_of_zero_cannot_be_halved_for_ever() {
+    let path = directory("zero");
+    let head = format!("cover-certificate 1\nA 1\nsegment 0\nrectangle {} 0\n", ONE / 8);
+    write_certificate(&path, &head, &[0x81, 0xFF, 0xFF, 1, 0, 96], &[]);
+    let (accepts, line) = run(&path, "1");
+    assert!(accepts, "refused: a reach of 0: {line}");
+    write_certificate(&path, &head, &vec![0; 5_000_000], &[]);
+    let (accepts, line) = run(&path, "1");
+    assert!(!accepts && line.contains("the file ends too soon"), "{line}");
+}

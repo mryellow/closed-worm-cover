@@ -33,39 +33,45 @@ impl<'a> Reader<'a> {
 
 /// Checks the tree that starts here, for the box `cell`. The box of each part named is added to `parts`, which only the file
 /// `tree` has. An `Ok` means that every box under this one is closed, or is the box of a part.
-/// The depth is limited, because each halving takes a factor 2 from a half-width.
 pub fn check_tree(reader: &mut Reader, start: &Start, cell: &Cell, mut parts: Option<&mut Vec<Cell>>) -> Result<(), Reason> {
-    reader.place = reader.next;
-    let first = reader.byte()?;
-    if first == 0x7F {
-        parts.ok_or("a part is named inside a part")?.push(cell.clone());
-        return Ok(());
-    }
-    if (0x81..=0xA0).contains(&first) {
-        let polygons = (0x80..first).map(|_| read_polygon(reader, start)).collect::<Result<Vec<_>, _>>()?;
-        if !closes(bound(start, cell, &polygons)?, start.target) {
-            return Err("the bound of a closed box is not more than A");
+    // The boxes whose trees are still to be read, the next one last. It is done when there is none.
+    let mut waiting = vec![cell.clone()];
+    while let Some(cell) = waiting.pop() {
+        reader.place = reader.next;
+        let first = reader.byte()?;
+        if first == 0x7F {
+            parts.as_deref_mut().ok_or("a part is named inside a part")?.push(cell);
+        } else if (0x81..=0xA0).contains(&first) {
+            let polygons = (0x80..first).map(|_| read_polygon(reader, start)).collect::<Result<Vec<_>, _>>()?;
+            if !closes(bound(start, &cell, &polygons)?, start.target) {
+                return Err("the bound of a closed box is not more than A");
+            }
+        } else {
+            let [lower, upper] = halves(&cell, usize::from(first), start)?;
+            waiting.push(upper);
+            waiting.push(lower); // read first, docs/0003 §2
         }
-        return Ok(());
     }
-    let variable = usize::from(first);
+    Ok(())
+}
+
+/// The halves of a box across a variable: docs/0002 §5, a halved box, and docs/0001 §7.
+fn halves(cell: &Cell, variable: usize, start: &Start) -> Result<[Cell; 2], Reason> {
     if variable >= 3 * start.bodies.len() - 1 {
         return Err("a tree starts with a byte that has no meaning");
     }
     // The segment has no angle, so the variables after its x and y are one slot further on.
     let slot = if variable < 2 { variable } else { variable + 1 };
-    // docs/0002 §5, a halved box, and docs/0001 §7.
     if cell.half[slot] % 2 != 0 {
         return Err("an odd half-width is halved");
     }
     let quarter = cell.half[slot] / 2; // exact, as the half-width is even
-    for centre in [cell.centre[slot] - quarter, cell.centre[slot] + quarter] {
+    Ok([cell.centre[slot] - quarter, cell.centre[slot] + quarter].map(|centre| {
         let mut child = cell.clone();
         child.centre[slot] = centre;
         child.half[slot] = quarter;
-        check_tree(reader, start, &child, parts.as_deref_mut())?;
-    }
-    Ok(())
+        child
+    }))
 }
 
 fn read_polygon(reader: &mut Reader, start: &Start) -> Result<Polygon, Reason> {
