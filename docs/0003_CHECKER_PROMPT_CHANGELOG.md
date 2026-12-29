@@ -10,3 +10,5 @@
 - **Round 6** (`20261229-014`): 0/0/1, declined. Why the form of the printed line is free is in §7.
 - **Round 7** (`20261229-015`): 0/0/0.
 - **Round 8** (`20261229-016`): 0/0/0, confirming. Canonical. No rule cost more than it caught.
+- **Implementation review, round 1** (`20261229-017`): 0/0/1. A reach of 0 is accepted, and the tree is read without recursion.
+- **Implementation review, round 2** (`20261229-018`): 0/1/0, declined. Why the table is built in is in §7.
