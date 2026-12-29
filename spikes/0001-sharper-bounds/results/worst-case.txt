@@ -1,0 +1,2 @@
+worst th 0.1005 cap 100000 seed 2: boxes 2.558e13 depth 71 closed visited 5359271 8.59 us/box/thread -> 2.197e8 thread-s = 211.892 days on 12 threads
+worst th 0.1005 cap 100000 seed 1: boxes 3.781e13 depth 74 closed visited 5626601 9.44 us/box/thread -> 3.571e8 thread-s = 344.402 days on 12 threads
