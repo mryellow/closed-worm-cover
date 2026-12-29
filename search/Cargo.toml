@@ -1,0 +1,15 @@
+[package]
+name = "search"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "search"
+
+[profile.release]
+debug = false
+lto = true
+codegen-units = 1
+
+[profile.test]
+opt-level = 3
