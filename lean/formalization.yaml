@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Every convex cover of the closed curves of length 1 has area more than 0.1004"
+  description: >-
+    A lower bound for a closed-curve form of Leo Moser's worm problem. A convex cover is a convex set in the plane that contains a congruent
+    copy (reflections allowed) of every closed curve of length 1. The theorem says that every convex cover has Lebesgue measure more than 0.1004.
+    The least possible area is not known. The published lower bound is 0.1 (Grechuk and Som-am, arXiv:2004.03063), and the best published cover has area
+    less than 0.11023 (Wichiramala, arXiv:1801.08405). The proof uses the curves of the 2020 paper: a circle, a segment of length 1/2 traversed
+    twice, and one rectangle of perimeter 1. A cover contains the convex hull of its copies of these three. Five numbers describe their relative
+    position. The area of the hull is bounded below, over boxes of positions, by weighted sums of cross products along polygons whose vertices move with the
+    curves. With the rectangle's angle written as the tangent of its half, these bounds are polynomials with whole-number coefficients. A certificate that divides the positions into 4,842 boxes is checked by Lean's
+    kernel with whole-number arithmetic.
+  authors:
+    - "Mr-Yellow"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mr-Yellow"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52A38", "52C15"]
+
+sources:
+  - title: >-
+      The lower bound 0.1004 for the area of a convex cover of the closed curves of length 1, first presented in this formalization
+    type: original-proof
+    relationship: other
+    note: >-
+      The statement with 0.1004 and its proof are first presented here. The curves, and the search over boxes of positions, are those of the 2020 paper below. That paper
+      proves 0.1, and gives informal numerical evidence that its three curves cannot go significantly beyond 0.10044. No better published lower
+      bound was found in searches of the web, arXiv, Semantic Scholar and OpenAlex on 2026-12-29. The authors of the 2020 paper have not been asked.
+  - title: "A convex cover for closed unit curves has area at least 0.1"
+    authors:
+      - "Bogdan Grechuk"
+      - "Sittichoke Som-am"
+    id: "arXiv:2004.03063v1"
+    type: paper
+    location: "https://arxiv.org/abs/2004.03063"
+    relationship: background
+    note: >-
+      The published lower bound, the choice of circle, segment and rectangle (0.1727 by 0.3273), and the method of a search over boxes. Its bounds over a box are
+      not used here.
+    author_endorsement: not-contacted
+  - title: "A smaller cover for closed unit curves"
+    authors:
+      - "Wacharin Wichiramala"
+    id: "arXiv:1801.08405v1"
+    type: paper
+    location: "https://arxiv.org/abs/1801.08405"
+    relationship: background
+    note: "The best published cover, of area less than 0.11023. Context only: nothing in the proof depends on it."
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the whole result, from the definition of a closed curve of length 1 (continuous, closed, variation 1) to the bound on the Lebesgue
+    measure of every convex cover. This includes the lengths of the three curves, the reduction by isometries, the area of a polygon
+    that winds once, the bound over a box, and the check of the certificate. Not formalized: the bound 0.1023 that the same repository argues for on paper with
+    a separate program, any upper bound, and covers that are not convex.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude (Anthropic), via Claude Code", "OpenAI Codex models, via the Codex CLI"]
+      framework: "Claude Code; OpenAI Codex CLI"
+      tool_setup: >-
+        Claude proposed the problem, designed the argument, wrote the search and all of the Lean, and ran the checks. Codex reviewed the design documents.
+        The maintainer chose the problem from those proposed, set the goal of a Lean proof, and directed the work.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine, i5-10400F with 8 GB for WSL"
+  notes: >-
+    The certificate comes from a floating-point search that is not trusted. The kernel evaluates its check by `decide +kernel`. `native_decide` is not used.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "OpenAI Codex (gpt-6-sol)"
+  notes: >-
+    Codex reviewed the design and the statement in two rounds with no findings (docs/reviews in the repository). No mathematician has
+    reviewed the statement or the proof.
+
+alignment:
+  namespace: "ConvexCover"
+  statements:
+    - source: "Compare the theorem of arXiv:2004.03063, with 0.1 in place of 0.1004"
+      lean: "ConvexCover.area_gt"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        The curves of length exactly 1 are the ones covered. Copies may be reflected, which makes more sets covers and the theorem stronger. The area is the
+        Lebesgue measure of the set, which may be infinite.

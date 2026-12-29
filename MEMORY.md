@@ -18,3 +18,7 @@ Numbered gaps. Numbers are never reused; a closed item stays, marked closed, wit
 7. **Closed** 2026-12-29: `docs/0003_CHECKER_PROMPT.md` has the layout of the files and is Canonical.
 8. **Open.** The certificate for 0.1023 is 868 MB, in `certificates/` on this machine only, which git ignores. It can be written again in 16 minutes. If
    the result is published it needs a place of its own.
+9. **Open.** The Lean proof (`docs/0006_LEAN_RESULT.md`) stops at 0.1004. The authors of the 2020 paper give numerical evidence that its three
+   curves cannot go significantly beyond 0.10044. More needs a second rectangle or a square. With one square, 0.1010 took forty times the boxes in the older search.
+10. **Open.** Nothing has been submitted to the Palomar registry. It asks for its own workflow to pass first, and for the owner to
+   confirm how they stand to the work. The author's name in `lean/formalization.yaml` is the one of the owner's earlier project.
