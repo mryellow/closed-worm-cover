@@ -170,7 +170,7 @@ impl Problem {
                 let da = ta + if a.0 == 0 { 0.0 } else { ha * norm(pl.v[a.0 as usize][a.1 as usize]) };
                 let db = tb + if b.0 == 0 { 0.0 } else { hb * norm(pl.v[b.0 as usize][b.1 as usize]) };
                 norm(p) * db + norm(q) * da + da * db };
-            cross(p, q) > slack
+            cross(p, q) > slack + 1e-9 // a gap for the checker's rounding
         };
         let mut i = 0; let mut clean = 0;
         while clean < ids.len() {

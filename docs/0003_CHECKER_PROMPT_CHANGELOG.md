@@ -5,3 +5,4 @@
   decimal has ten places. K1 compares with the lists' own area.
 - **Round 2** (`20261229-010`): 0/1/0. The hash of the table is for the reader, and the checker tests the points.
 - **Round 3** (`20261229-011`): 0/1/0, declined. Why two checkers may round a vertex differently is in §7.
+- **Round 4** (`20261229-012`): 0/1/1. K1 takes the lists on the rounded bodies. The search leaves its gap in the products too.

@@ -82,7 +82,7 @@ A test that samples counts what it compared, and fails if that is none.
 
 | Test | Shows | Planted faults |
 |---|---|---|
-| **K1** | For random boxes, lists and weights, with A set close below and above the computed bound: at sampled placements of every accepted box the weighted area of its lists, taken on the true bodies by separate code, is more than A and at most the area of the hull | The second-order terms are left out; the rests are left out; a weight counts double |
+| **K1** | For random boxes, lists and weights, with A set close below and above the computed bound: at sampled placements of every accepted box, the weighted area of its lists on the rounded bodies is more than A, and so is the area of the hull of the true bodies. Both areas are from separate code | The second-order terms are left out; the rests are left out; a weight counts double |
 | **K2** | A list that winds twice is refused | Condition 3 of `docs/0002` §5 is left out |
 | **K3** | A list with a product that is positive at the centre and not over the box is refused | Condition 2 is tested only at the centre |
 | **K4** | A small certificate that is accepted is refused after any of: a byte of `tree` or a part left out, or one added at the end; a part missing; an extra file; weights adding to one unit less; an odd half-width halved; a part named inside a part | Each test is left out in turn |
@@ -91,8 +91,8 @@ A test that samples counts what it compared, and fails if that is none.
 
 ## 5. The search
 
-It writes certificates in the form of §2. It closes a box only when its own bound, with weights already rounded, is more than A + 10^-9. It chooses
-each U as a multiple of 2^20, just above the least that passes.
+It writes certificates in the form of §2. It closes a box only when its own bound, with weights already rounded, is more than A + 10^-9, and when each
+product of a list is greater than its change over the box by 10^-9. It chooses each U as a multiple of 2^20, just above the least that passes.
 
 ## 6. Steps
 
@@ -110,4 +110,4 @@ A width w is the half-side a nearest to 2^39 w.
 - Parts are named only in `tree` and numbered in order, so each is checked once, on one box, and none can rest on itself.
 - The table of the disc's points is a file and not a formula, so that the search and the checker cannot differ by a rounding.
 - The count of Taylor terms and the rounding of a turned vertex are left to the checker, within κ and ε. Two checkers may place a vertex a unit
-  apart, and each is right, because Lemma 2 of `docs/0001` holds for both. The gap of §5 is there so that both accept.
+  apart, and each is right in what it accepts, because Lemma 2 of `docs/0001` holds for both.
