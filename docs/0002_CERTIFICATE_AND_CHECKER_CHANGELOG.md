@@ -6,3 +6,4 @@
 - **Round 3** (`20261229-006`): 0/0/1. Sizes are called sampled estimates, and a decimal target is rounded up to a whole number of units.
 - **Round 4** (`20261229-007`): 0/0/0.
 - **Round 5** (`20261229-008`): 0/0/0, confirming. Canonical. No rule cost more than it caught.
+- Implemented by `checker/`. The closure is `docs/0004`.

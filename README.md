@@ -6,12 +6,18 @@ the curves may be moved, turned and flipped?
 | Bound | Value | Source |
 |---|---|---|
 | At least | 0.1 | Grechuk and Som-am, 2020, [arXiv:2004.03063](https://arxiv.org/abs/2004.03063) |
-| At least, **numerical evidence only** | 0.1023 | this repo, [`spikes/0002-better-shapes`](spikes/0002-better-shapes/README.md) |
+| At least, **not yet read by a mathematician** | 0.1023 | this repo, [`docs/0004_RESULT.md`](docs/0004_RESULT.md) |
 | At most | about 0.1102299 | Wichiramala, 2018, [arXiv:1801.08405](https://arxiv.org/abs/1801.08405) |
 
 A cover must contain a copy of each curve, so the least hull area of a few chosen curves, over every way of placing them, is a lower
-bound. The 2020 result used a circle, a segment and a rectangle. This repo uses two rectangles and a square instead of the one rectangle, and searches with sharper bounds
-([`docs/0001_BOUND_ARGUMENT.md`](docs/0001_BOUND_ARGUMENT.md)).
+bound. The 2020 result used a circle, a segment and a rectangle. This repo uses two rectangles and a square in place of the one, and
+searches with sharper bounds.
 
-Nothing here is proved yet. [`docs/0002_CERTIFICATE_AND_CHECKER.md`](docs/0002_CERTIFICATE_AND_CHECKER.md) is the design for getting from
-the search to a proof, and [`MEMORY.md`](MEMORY.md) lists what is missing.
+The search is not trusted. It writes a certificate, and a separate program in whole numbers checks it.
+
+| Read | For |
+|---|---|
+| [`docs/0004_RESULT.md`](docs/0004_RESULT.md) | the result, what it rests on, and how to check it |
+| [`docs/0001_BOUND_ARGUMENT.md`](docs/0001_BOUND_ARGUMENT.md) | the mathematics |
+| [`docs/0002_CERTIFICATE_AND_CHECKER.md`](docs/0002_CERTIFICATE_AND_CHECKER.md) | what is trusted, and what the checker accepts |
+| [`MEMORY.md`](MEMORY.md) | what is still open |

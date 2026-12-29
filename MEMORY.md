@@ -2,8 +2,8 @@
 
 Numbered gaps. Numbers are never reused; a closed item stays, marked closed, with what closed it.
 
-1. **Open.** The search uses ordinary floating point. Rounding has to be covered, by exact or outward-rounded arithmetic, before any
-   bound is claimed. The way to do it is designed in `docs/0002_CERTIFICATE_AND_CHECKER.md` (Canonical) and not built.
+1. **Closed** 2026-12-29: rounding is covered by `checker/`, which works in whole numbers and accepts the certificate for 0.1023
+   (`docs/0004_RESULT.md`).
 2. **Open.** The argument for the bound is written in `docs/0001_BOUND_ARGUMENT.md` (Canonical). It has been through the
    review loop, and its expansion is tested by `verification/formulas.py`. No mathematician has read it.
 3. **Open.** The shapes come from short random searches. `spikes/0002-better-shapes` found better ones, whose least area is 0.1024.
@@ -16,3 +16,5 @@ Numbered gaps. Numbers are never reused; a closed item stays, marked closed, wit
    before claiming a record.
 6. **Closed** 2026-12-29: the review loop of the other projects is set up in `WORKFLOW.md`, by the owner's direction.
 7. **Closed** 2026-12-29: `docs/0003_CHECKER_PROMPT.md` has the layout of the files and is Canonical.
+8. **Open.** The certificate for 0.1023 is 868 MB, in `certificates/` on this machine only, which git ignores. It can be written again in 16 minutes. If
+   the result is published it needs a place of its own.

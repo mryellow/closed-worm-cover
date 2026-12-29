@@ -1,6 +1,6 @@
 ---
 title: The certificate and its checker
-status: Canonical
+status: Implemented
 date: 2026-12-29
 ---
 
