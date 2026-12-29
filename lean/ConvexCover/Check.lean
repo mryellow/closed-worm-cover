@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Data.Int.Init
-
 @[expose] public section
 
 /-!
@@ -21,6 +19,7 @@ structure F where
 /-- A box: its centre, then its half-widths. -/
 structure Bx where
   (c1 c2 c3 c4 u h1 h2 h3 h4 w : Int)
+deriving DecidableEq
 
 def N2 : Int := 1099511627776
 
