@@ -13,4 +13,5 @@ A cover must contain a copy of each curve, so the least hull area of a few chose
 bound. The 2020 result used a circle, a segment and a rectangle. This repo uses two rectangles and a square instead of the one rectangle, and searches with sharper bounds
 ([`docs/0001_BOUND_ARGUMENT.md`](docs/0001_BOUND_ARGUMENT.md)).
 
-Nothing here is proved yet. [`MEMORY.md`](MEMORY.md) lists what is missing.
+Nothing here is proved yet. [`docs/0002_CERTIFICATE_AND_CHECKER.md`](docs/0002_CERTIFICATE_AND_CHECKER.md) is the design for getting from
+the search to a proof, and [`MEMORY.md`](MEMORY.md) lists what is missing.
