@@ -1,0 +1,17 @@
+[package]
+name = "check"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+
+# docs/0003 R3: overflow is checked in every build. The test and bench profiles inherit from these two.
+[profile.dev]
+opt-level = 2
+overflow-checks = true
+panic = "unwind"
+
+[profile.release]
+overflow-checks = true
+panic = "unwind"
