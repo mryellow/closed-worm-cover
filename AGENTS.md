@@ -8,3 +8,4 @@
   whose argument has been checked.
 - A claim about someone else's result is cited to a page that was read.
 - Commits: lowercase `type: summary` (`feat`, `fix`, `chore`, `docs`), with no AI attribution.
+- A design doc goes through the review loop of [`WORKFLOW.md`](WORKFLOW.md) before it is built.

@@ -13,5 +13,6 @@ Numbered gaps. Numbers are never reused; a closed item stays, marked closed, wit
 5. **Open.** Novelty rests on searches of the web, arXiv, Semantic Scholar and OpenAlex on 2026-12-29. A paper of December 2026
    (arXiv:2612.07404) still gives 0.1 as the bound and credits the 2020 paper. Ask the 2020 authors
    before claiming a record.
-6. **Open.** The review loop of the other projects (`WORKFLOW.md`, Codex rounds) is not set up here. It is for the design doc of the
-   rigorous search, `docs/0002_CERTIFICATE_AND_CHECKER.md`, if the owner wants one. That doc is now written.
+6. **Closed** 2026-12-29: the review loop of the other projects is set up in `WORKFLOW.md`, by the owner's direction.
+7. **Open.** `docs/0003_CHECKER_PROMPT.md` lacks the layout of the files, and is reviewed only after `docs/0001` and `docs/0002` are
+   Canonical.
