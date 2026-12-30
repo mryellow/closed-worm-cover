@@ -29,6 +29,39 @@ The search is not trusted. It writes a certificate, and a separate program in wh
 
 The Lean proof uses the curves of the 2020 result. There the certificate is part of the proof, and Lean's kernel checks it.
 
+## Where the two bounds meet
+
+For all convex shapes the least area is not known. For a few narrow families of shapes it is known exactly:
+
+| Family | Which curves decide | Least area | Source |
+|---|---|---|---|
+| Triangles | the circle | 3√3/(4π²) ≈ 0.13162 | Eggleston, 1957 |
+| Rectangles | the circle and the segment | ≈ 0.12274, sides 1/π and √(1/4 − 1/π²) | Schaer and Wetzel, 1972 |
+| Rectangles with one corner cut at 45° | the circle and the segment | ≈ 0.109855 | this repo, [`docs/0007_CORNER_CUT_AT_45.md`](docs/0007_CORNER_CUT_AT_45.md), **not yet read by a mathematician** |
+
+The first two are as cited by Grechuk and Som-am, 2019, [arXiv:1905.00333](https://arxiv.org/abs/1905.00333); the originals were not read. The proof of the third is by hand, with no search and no list of cases.
+
+In each family the bounds meet for the same reason:
+
+- **From below:** a cover must hold the circle and the segment. Within the family that already forces an area, by calculus.
+- **From above:** one argument for all curves shows that a shape of the family that holds those one or two holds every closed curve of length 1.
+
+These areas are not lower bounds for other shapes: a convex cover outside these families can be smaller. With all convex shapes allowed, no such short list of curves is known, and the numbers below suggest that there may be none.
+
+## Numerical evidence
+
+**Nothing in this section is a bound or a proof.** The areas come from random searches.
+
+With more curves, the tightest arrangement that a search finds gets larger. For the five curves above it is about 0.1024. For 47 curves it is about 0.10474:
+
+![47 closed curves of length 1 in the tightest arrangement found](docs/images/geometry47.svg)
+
+- **It may be too high.** A search can miss a tighter arrangement, and then the true value is lower.
+- **It suggests room above 0.1023.** More curves may give a better lower bound, but a complete search over 47 curves is far out of reach.
+- **The value was still rising** when the search stopped, and only 13 of the 47 curves reach the outline. No simple best shape is in sight.
+
+The curves, their places and the programs are in [`spikes/0006-no-search`](spikes/0006-no-search/README.md).
+
 ## Check it yourself
 
 **The Lean proof of 0.1004.** This needs [elan](https://github.com/leanprover/elan), about 8 GB of disk for Mathlib, and a few minutes:
@@ -61,6 +94,8 @@ The certificate for 0.1023 takes about 16 minutes to write, 2 minutes to check, 
 | [`docs/0004_RESULT.md`](docs/0004_RESULT.md) | the bound 0.1023, what it rests on, and how to check it |
 | [`docs/0001_BOUND_ARGUMENT.md`](docs/0001_BOUND_ARGUMENT.md) | the mathematics |
 | [`docs/0002_CERTIFICATE_AND_CHECKER.md`](docs/0002_CERTIFICATE_AND_CHECKER.md) | what is trusted, and what the checker accepts |
+| [`docs/0007_CORNER_CUT_AT_45.md`](docs/0007_CORNER_CUT_AT_45.md) | the exact answer for a rectangle with one corner cut at 45° |
+| [`spikes/0006-no-search`](spikes/0006-no-search/README.md) | what can be done without a search, and the 47 curves |
 | [`MEMORY.md`](MEMORY.md) | what is still open |
 
 ## Licence
