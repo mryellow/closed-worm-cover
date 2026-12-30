@@ -1,0 +1,2 @@
+'Cover.forced_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover.shift_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

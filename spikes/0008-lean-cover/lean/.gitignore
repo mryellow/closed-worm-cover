@@ -1,0 +1,6 @@
+*.olean
+*.ilean
+*.log
+*.done
+*.new
+build.lock

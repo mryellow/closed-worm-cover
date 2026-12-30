@@ -1,0 +1,19 @@
+asis: accepted, as it should be
+centre: refused
+count: refused
+early: refused
+exchanged: refused
+flip: refused
+goal: refused
+left-out: refused
+noweight: refused
+quarter: refused
+radius: refused
+relation: refused
+rotated: refused
+small: refused
+turn: refused
+twice: refused
+weight: refused
+zero: refused
+zero-let-through: accepted, as it should be

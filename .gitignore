@@ -1,3 +1,5 @@
 target/
 certificates/
 .lake/
+spikes/0005-cover-loop/results/load.txt
+spikes/0005-cover-loop/results/new-*

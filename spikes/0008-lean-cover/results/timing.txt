@@ -1,0 +1,15 @@
+60 leaves of 59092 written, 28192 bytes
+== Sample: exit 0, 1.906 s, of the processor 1.640 s
+type checking took 1.58s
+'ok' depends on axioms: [propext]
+60 leaves of 59092 written, 28636 bytes
+== Sample: exit 0, 2.285 s, of the processor 1.852 s
+type checking took 1.92s
+'ok' depends on axioms: [propext]
+60 leaves of 59092 written, 28391 bytes
+== Sample: exit 0, 1.947 s, of the processor 1.675 s
+type checking took 1.62s
+'ok' depends on axioms: [propext]
+== Empty: exit 0, 0.300 s, of the processor 0.241 s
+== Empty: exit 0, 0.283 s, of the processor 0.219 s
+== Empty: exit 0, 0.285 s, of the processor 0.180 s
