@@ -19,3 +19,12 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "SmallCover"
+
+[[lean_lib]]
+name = "ChallengeCover"
+
+[[lean_lib]]
+name = "SolutionCover"
