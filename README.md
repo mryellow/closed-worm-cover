@@ -4,7 +4,7 @@ A lower bound for convex covers of closed unit curves, a variant of Moser's worm
 
 **What is the least area of a convex shape that can cover every closed curve of length 1**, if the curves may be moved, turned and flipped?
 The exact answer is not known. The best published lower bound found is 0.1. This repo holds two better ones: 0.1004, proved in Lean, and 0.1023, by an
-argument on paper and a computer check of 61 million cases. It also holds two covers smaller than the best published one found.
+argument on paper and a computer check of 61 million cases. It also holds three covers smaller than the best published one found: one of area under 0.10996, proved in Lean, and two smaller ones that are not.
 
 | Bound | Value | Source |
 |---|---|---|
@@ -12,11 +12,12 @@ argument on paper and a computer check of 61 million cases. It also holds two co
 | More than, **proved in Lean** | 0.1004 | this repo, [`lean/`](lean) and [`docs/0006_LEAN_RESULT.md`](docs/0006_LEAN_RESULT.md) |
 | More than, **not yet read by a mathematician** | 0.1023 | this repo, [`docs/0004_RESULT.md`](docs/0004_RESULT.md) |
 | At most | about 0.1102299 | Wichiramala, 2018, [arXiv:1801.08405](https://arxiv.org/abs/1801.08405) |
-| At most, **not yet read by a mathematician** | 0.107752 | this repo, a pentagon, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
+| Less than, **proved in Lean** | 0.10996 | this repo, a pentagon, [`lean/`](lean) and [`docs/0009_LEAN_COVER_RESULT.md`](docs/0009_LEAN_COVER_RESULT.md) |
+| At most, **not yet read by a mathematician** | 0.107752 | this repo, the same pentagon made smaller, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
 | At most, with no curve flipped, **not yet read by a mathematician** | 0.109077 | this repo, another pentagon, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
 
-**Status.** The arguments, the programs and the Lean proof were written and reviewed with AI tools (Claude and Codex). For 0.1004, Lean checks the whole proof,
-so a reader has only to agree that [`lean/Challenge.lean`](lean/Challenge.lean), which is about 40 lines, says the right thing. For 0.1023, 0.107752 and 0.109077, no mathematician has checked
+**Status.** The arguments, the programs and the Lean proof were written and reviewed with AI tools (Claude and Codex). For 0.1004 and 0.10996, Lean checks the whole proof,
+so a reader has only to agree that [`lean/Challenge.lean`](lean/Challenge.lean) and [`lean/ChallengeCover.lean`](lean/ChallengeCover.lean), of about 40 lines each, say the right thing. For 0.1023, 0.107752 and 0.109077, no mathematician has checked
 the arguments yet, so do not cite those bounds as established. Corrections are welcome.
 
 ## How it works
@@ -29,10 +30,11 @@ searches with sharper bounds.
 
 The search is not trusted. It writes a certificate, and a separate program in whole numbers checks it.
 
-The Lean proof uses the curves of the 2020 result. There the certificate is part of the proof, and Lean's kernel checks it.
+The Lean proof of 0.1004 uses the curves of the 2020 result. There the certificate is part of the proof, and Lean's kernel checks it.
 
 For the two pentagons the aim is the reverse: to show that every closed curve of length 1 fits. A tree of cases does this with no list of curves, and a separate program in whole numbers checks each tree.
 The argument is in [`spikes/0005-cover-loop/ARGUMENT.md`](spikes/0005-cover-loop/ARGUMENT.md). The trees are too large for git, and the commands that write them are in the spike.
+For 0.10996 the tree is small enough to be part of a Lean proof.
 
 ## Where the two bounds meet
 
@@ -93,6 +95,15 @@ LEAN_NUM_THREADS=4 lake build
 printf 'import Solution\n#print axioms ConvexCover.area_gt' | lake env lean --stdin    # propext, Classical.choice, Quot.sound
 ```
 
+**The Lean proof of a cover of area under 0.10996.** This needs the same, and about 1.5 GB of memory for each file that is checked at one time. It took 9 minutes on a laptop with 8 threads:
+
+```bash
+cd lean
+lake exe cache get
+lake build SolutionCover
+printf 'import SolutionCover\n#print axioms ConvexCover.exists_area_lt' | lake env lean --stdin    # propext, Classical.choice, Quot.sound
+```
+
 **The checker, for 0.1.** This needs Rust 1.84 or later. It writes and checks a certificate for the bound 0.1, in a few seconds:
 
 ```bash
@@ -111,6 +122,8 @@ The certificate for 0.1023 takes about 16 minutes to write, 2 minutes to check, 
 |---|---|
 | [`lean/Challenge.lean`](lean/Challenge.lean) | the theorem that is proved in Lean |
 | [`docs/0005_LEAN_PROOF.md`](docs/0005_LEAN_PROOF.md) | how that proof goes |
+| [`lean/ChallengeCover.lean`](lean/ChallengeCover.lean) | the theorem on a small cover that is proved in Lean |
+| [`docs/0008_LEAN_COVER.md`](docs/0008_LEAN_COVER.md) | how that proof goes |
 | [`docs/0004_RESULT.md`](docs/0004_RESULT.md) | the bound 0.1023, what it rests on, and how to check it |
 | [`docs/0001_BOUND_ARGUMENT.md`](docs/0001_BOUND_ARGUMENT.md) | the mathematics |
 | [`docs/0002_CERTIFICATE_AND_CHECKER.md`](docs/0002_CERTIFICATE_AND_CHECKER.md) | what is trusted, and what the checker accepts |

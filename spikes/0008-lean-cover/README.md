@@ -59,7 +59,7 @@ The time to read the leaves is not in this. As written for the samples, each lea
 
 ## What is left
 
-Nothing here is built. The design is `docs/0008_LEAN_COVER.md`.
+All of it was built after the spike: the design is `docs/0008_LEAN_COVER.md` and the result `docs/0009_LEAN_COVER_RESULT.md`.
 
 1. The statement: some convex set of area less than 0.1102299 is a cover in the sense of `lean/Challenge.lean`.
 2. The check of a leaf is right: from `Leaf.check` to the hypotheses of `forced_length`. This has the reading of a coordinate from the packed number, and the angles of vectors that are in order by half and cross product.
