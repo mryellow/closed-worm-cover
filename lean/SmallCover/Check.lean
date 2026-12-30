@@ -10,7 +10,8 @@ The three vectors of a step stand in one number, and so do all the vectors of a 
 
 namespace SmallCover
 
-/-- A turn and a relation. The turn is `q` quarter turns and a turn by `(N² - a², 2 a N) / (N² + a²)`, with `a = a' - 4096` and N = 4096, after a reflection if `f`. -/
+/-- A turn and a relation. The turn is `q` quarter turns and a turn by `(N² - a², 2 a N) / (N² + a²)`, with `a = a' - 4096` and N = 4096, after a reflection if `f`.
+A `q` over 3 counts as 3, and an `r` over 3 as 3. -/
 structure Step where
   (f : Bool) (q a' r : Nat)
 

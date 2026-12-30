@@ -14,7 +14,7 @@ open ConvexCover (IsClosedUnitCurve)
 open scoped Pointwise
 namespace SmallCover
 
-/-- The offsets of the pentagon, in units of 2^-20. -/
+/-- The offsets of the pentagon, in the unit `gg`. -/
 def cc : Fin 5 → ℤ := ![741926099, 698151764, 736732240, 642013833, 667813802]
 /-- The unit of the offsets: 10000 / (9850 · 2^20). -/
 noncomputable def gg : ℝ := 10000 / 10328473600
