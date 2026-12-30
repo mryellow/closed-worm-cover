@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ChallengeTwoCuts",
+  "solution_module": "SolutionTwoCuts",
+  "theorem_names": ["ConvexCover.exists_area_lt_two_cuts"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

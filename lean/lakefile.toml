@@ -28,3 +28,12 @@ name = "ChallengeCover"
 
 [[lean_lib]]
 name = "SolutionCover"
+
+[[lean_lib]]
+name = "TwoCuts"
+
+[[lean_lib]]
+name = "ChallengeTwoCuts"
+
+[[lean_lib]]
+name = "SolutionTwoCuts"
