@@ -4,7 +4,7 @@ A lower bound for convex covers of closed unit curves, a variant of Moser's worm
 
 **What is the least area of a convex shape that can cover every closed curve of length 1**, if the curves may be moved, turned and flipped?
 The exact answer is not known. The best published lower bound found is 0.1. This repo holds two better ones: 0.1004, proved in Lean, and 0.1023, by an
-argument on paper and a computer check of 61 million cases.
+argument on paper and a computer check of 61 million cases. It also holds two covers smaller than the best published one found.
 
 | Bound | Value | Source |
 |---|---|---|
@@ -12,10 +12,12 @@ argument on paper and a computer check of 61 million cases.
 | More than, **proved in Lean** | 0.1004 | this repo, [`lean/`](lean) and [`docs/0006_LEAN_RESULT.md`](docs/0006_LEAN_RESULT.md) |
 | More than, **not yet read by a mathematician** | 0.1023 | this repo, [`docs/0004_RESULT.md`](docs/0004_RESULT.md) |
 | At most | about 0.1102299 | Wichiramala, 2018, [arXiv:1801.08405](https://arxiv.org/abs/1801.08405) |
+| At most, **not yet read by a mathematician** | 0.107752 | this repo, a pentagon, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
+| At most, with no curve flipped, **not yet read by a mathematician** | 0.109077 | this repo, another pentagon, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
 
 **Status.** The arguments, the programs and the Lean proof were written and reviewed with AI tools (Claude and Codex). For 0.1004, Lean checks the whole proof,
-so a reader has only to agree that [`lean/Challenge.lean`](lean/Challenge.lean), which is about 40 lines, says the right thing. For 0.1023, no mathematician has checked
-the argument yet, so do not cite that bound as established. Corrections are welcome.
+so a reader has only to agree that [`lean/Challenge.lean`](lean/Challenge.lean), which is about 40 lines, says the right thing. For 0.1023, 0.107752 and 0.109077, no mathematician has checked
+the arguments yet, so do not cite those bounds as established. Corrections are welcome.
 
 ## How it works
 
@@ -28,6 +30,9 @@ searches with sharper bounds.
 The search is not trusted. It writes a certificate, and a separate program in whole numbers checks it.
 
 The Lean proof uses the curves of the 2020 result. There the certificate is part of the proof, and Lean's kernel checks it.
+
+For the two pentagons the aim is the reverse: to show that every closed curve of length 1 fits. A tree of cases does this with no list of curves, and a separate program in whole numbers checks each tree.
+The argument is in [`spikes/0005-cover-loop/ARGUMENT.md`](spikes/0005-cover-loop/ARGUMENT.md). The trees are too large for git, and the commands that write them are in the spike.
 
 ## Where the two bounds meet
 
@@ -110,6 +115,7 @@ The certificate for 0.1023 takes about 16 minutes to write, 2 minutes to check, 
 | [`docs/0001_BOUND_ARGUMENT.md`](docs/0001_BOUND_ARGUMENT.md) | the mathematics |
 | [`docs/0002_CERTIFICATE_AND_CHECKER.md`](docs/0002_CERTIFICATE_AND_CHECKER.md) | what is trusted, and what the checker accepts |
 | [`docs/0007_CORNER_CUT_AT_45.md`](docs/0007_CORNER_CUT_AT_45.md) | the exact answer for a rectangle with one corner cut at 45° |
+| [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) | the smaller covers, and the search that led to them |
 | [`spikes/0006-no-search`](spikes/0006-no-search/README.md) | what can be done without a search, and the 47 curves |
 | [`spikes/0007-all-shapes`](spikes/0007-all-shapes/README.md) | one argument for all shapes, how far it goes, and what failed |
 | [`MEMORY.md`](MEMORY.md) | what is still open |
