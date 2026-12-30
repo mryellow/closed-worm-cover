@@ -48,6 +48,21 @@ In each family the bounds meet for the same reason:
 
 These areas are not lower bounds for other shapes: a convex cover outside these families can be smaller. With all convex shapes allowed, no such short list of curves is known, and the numbers below suggest that there may be none.
 
+## One argument for all shapes
+
+A short argument covers every convex shape at once, with no search over where the curves sit. It gives **at least 0.09773**, which is weaker than the bounds above:
+
+1. A cover holds the circle of length 1, so its area is at least its perimeter divided by 4π.
+2. The perimeter is the integral of the width over all directions.
+3. The cover is at least as wide as each curve in it, and moving a curve without turning it does not change its width. So only the angles between the curves matter.
+4. With the circle, the segment and the square of side 1/4, one angle is left. The least value over that angle is 0.09773.
+
+- **It is not proved in full.** The argument is by hand, but the check over the angle is in floating point and its rounding is not covered. No mathematician has read it.
+- **It cannot make the bounds meet.** By numerical evidence it stops near 0.098, and it can never give more than 0.104547.
+- **It may not be new.** Khandhawit, Pagonakis and Sriswasdi, 2011, [arXiv:1101.5638](https://arxiv.org/abs/1101.5638), use the same three curves and one angle, and get 0.0879873. A likely earlier source, Chakerian and Klamkin, 1973, was not read.
+
+The argument, and the ideas that failed, are in [`spikes/0007-all-shapes`](spikes/0007-all-shapes/README.md).
+
 ## Numerical evidence
 
 **Nothing in this section is a bound or a proof.** The areas come from random searches.
@@ -96,6 +111,7 @@ The certificate for 0.1023 takes about 16 minutes to write, 2 minutes to check, 
 | [`docs/0002_CERTIFICATE_AND_CHECKER.md`](docs/0002_CERTIFICATE_AND_CHECKER.md) | what is trusted, and what the checker accepts |
 | [`docs/0007_CORNER_CUT_AT_45.md`](docs/0007_CORNER_CUT_AT_45.md) | the exact answer for a rectangle with one corner cut at 45° |
 | [`spikes/0006-no-search`](spikes/0006-no-search/README.md) | what can be done without a search, and the 47 curves |
+| [`spikes/0007-all-shapes`](spikes/0007-all-shapes/README.md) | one argument for all shapes, how far it goes, and what failed |
 | [`MEMORY.md`](MEMORY.md) | what is still open |
 
 ## Licence
