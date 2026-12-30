@@ -1,0 +1,6 @@
+sine refused
+row-weight refused
+row-left-out refused
+side refused
+convexity refused
+sum refused

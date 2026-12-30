@@ -1,0 +1,1 @@
+ACCEPTED: 6750 leaves, 0 refused, least room 6.996e-06 in leaf 2876, greatest weight 2^41.9, area 0.1074735403

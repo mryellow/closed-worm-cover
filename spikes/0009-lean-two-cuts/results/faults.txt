@@ -1,0 +1,20 @@
+angle: refused
+asis: accepted, as it should be
+child: refused
+convexity: refused
+count: refused
+far-neighbour: refused
+ghost-step: refused
+limit: refused
+mirror: refused
+neighbour: refused
+place-huge: refused
+place-less: refused
+place-more: refused
+row-none: refused
+row-weight: refused
+side: refused
+sine: refused
+sum: refused
+width: refused
+19 cases, bad: 0

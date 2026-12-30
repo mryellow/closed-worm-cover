@@ -1,0 +1,3 @@
+*.olean
+*.log
+Data*.lean

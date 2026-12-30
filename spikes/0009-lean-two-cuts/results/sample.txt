@@ -1,0 +1,6 @@
+== Data0: exit 0, 3.519 s, of the processor 2.894 s
+'Cut.Leaf.ok0' depends on axioms: [propext]
+== Data1: exit 0, 3.555 s, of the processor 2.991 s
+'Cut.Leaf.ok1' depends on axioms: [propext]
+== Data2: exit 0, 3.714 s, of the processor 2.951 s
+'Cut.Leaf.ok2' depends on axioms: [propext]

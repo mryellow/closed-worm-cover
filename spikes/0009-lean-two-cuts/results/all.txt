@@ -1,0 +1,48 @@
+== Data1: exit 0, 53.984 s, of the processor 18.252 s
+'Cut.Leaf.ok1' depends on axioms: [propext]
+== Data2: exit 0, 54.057 s, of the processor 17.811 s
+'Cut.Leaf.ok2' depends on axioms: [propext]
+== Data0: exit 0, 54.255 s, of the processor 18.465 s
+'Cut.Leaf.ok0' depends on axioms: [propext]
+== Data5: exit 0, 22.015 s, of the processor 15.486 s
+'Cut.Leaf.ok5' depends on axioms: [propext]
+== Data4: exit 0, 22.790 s, of the processor 15.095 s
+'Cut.Leaf.ok4' depends on axioms: [propext]
+== Data3: exit 0, 23.205 s, of the processor 14.747 s
+'Cut.Leaf.ok3' depends on axioms: [propext]
+== Data6: exit 0, 17.291 s, of the processor 13.076 s
+'Cut.Leaf.ok6' depends on axioms: [propext]
+== Data7: exit 0, 17.275 s, of the processor 13.413 s
+'Cut.Leaf.ok7' depends on axioms: [propext]
+== Data8: exit 0, 17.804 s, of the processor 13.258 s
+'Cut.Leaf.ok8' depends on axioms: [propext]
+== Data9: exit 0, 20.876 s, of the processor 16.646 s
+'Cut.Leaf.ok9' depends on axioms: [propext]
+== Data10: exit 0, 21.831 s, of the processor 16.464 s
+'Cut.Leaf.ok10' depends on axioms: [propext]
+== Data11: exit 0, 22.038 s, of the processor 16.952 s
+'Cut.Leaf.ok11' depends on axioms: [propext]
+== Data12: exit 0, 22.970 s, of the processor 16.674 s
+'Cut.Leaf.ok12' depends on axioms: [propext]
+== Data13: exit 0, 21.678 s, of the processor 16.693 s
+'Cut.Leaf.ok13' depends on axioms: [propext]
+== Data14: exit 0, 21.804 s, of the processor 16.237 s
+'Cut.Leaf.ok14' depends on axioms: [propext]
+== Data15: exit 0, 21.375 s, of the processor 16.985 s
+'Cut.Leaf.ok15' depends on axioms: [propext]
+== Data16: exit 0, 21.449 s, of the processor 16.898 s
+'Cut.Leaf.ok16' depends on axioms: [propext]
+== Data17: exit 0, 21.377 s, of the processor 17.030 s
+'Cut.Leaf.ok17' depends on axioms: [propext]
+== Data19: exit 0, 20.709 s, of the processor 16.683 s
+'Cut.Leaf.ok19' depends on axioms: [propext]
+== Data18: exit 0, 22.087 s, of the processor 16.745 s
+'Cut.Leaf.ok18' depends on axioms: [propext]
+== Data20: exit 0, 21.286 s, of the processor 16.879 s
+'Cut.Leaf.ok20' depends on axioms: [propext]
+== Data21: exit 0, 21.263 s, of the processor 17.111 s
+'Cut.Leaf.ok21' depends on axioms: [propext]
+== Data22: exit 0, 21.924 s, of the processor 16.912 s
+'Cut.Leaf.ok22' depends on axioms: [propext]
+== Data23: exit 0, 21.277 s, of the processor 16.617 s
+'Cut.Leaf.ok23' depends on axioms: [propext]

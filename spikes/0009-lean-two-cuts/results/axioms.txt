@@ -1,0 +1,7 @@
+== Axioms: exit 0, 2.375 s, of the processor 1.694 s
+'Cut.supp_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.supp_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.shift_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.exists_turn_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.sine_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.others' depends on axioms: [propext, Classical.choice, Quot.sound]
