@@ -22,3 +22,4 @@ Numbered gaps. Numbers are never reused; a closed item stays, marked closed, wit
    curves cannot go significantly beyond 0.10044. More needs a second rectangle or a square. With one square, 0.1010 took forty times the boxes in the older search.
 10. **Open.** Nothing has been submitted to the Palomar registry. Its own workflow passed on GitHub for commit
    `a984c93` (`docs/0006_LEAN_RESULT.md`). Still to do: read that run's report for warnings, and the owner confirms how they stand to the work. The author's name in `lean/formalization.yaml` is the one of the owner's earlier project.
+11. **Open.** `docs/0007_CORNER_CUT_AT_45.md` is a Draft. It has not been through the review loop, and no mathematician has read it.
