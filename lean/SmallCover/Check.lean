@@ -124,14 +124,12 @@ noncomputable def leafOk (l : List (Nat × Step)) (o p q : Nat) : Bool :=
 /-- The check of the tree below a path. The path begins with its last step. -/
 noncomputable def check : Tree → List Step → Bool
   | .leaf w o p q, l => leafOk (kept l w) o p q
-  | .turn f q a' t0 t1 t2 t3, l => match Nat.ble a' 8192 with
-    | false => false
-    | true => match check t0 (⟨f, q, a', 0⟩ :: l) with
-      | false => false
-      | true => match check t1 (⟨f, q, a', 1⟩ :: l) with
-        | false => false
-        | true => match check t2 (⟨f, q, a', 2⟩ :: l) with
-          | false => false
-          | true => check t3 (⟨f, q, a', 3⟩ :: l)
+  | .turn f q a' t0 t1 t2 t3, l => Bool.and (Nat.ble a' 8192) (Bool.and (check t0 (⟨f, q, a', 0⟩ :: l)) (Bool.and (check t1 (⟨f, q, a', 1⟩ :: l))
+      (Bool.and (check t2 (⟨f, q, a', 2⟩ :: l)) (check t3 (⟨f, q, a', 3⟩ :: l)))))
+
+/-- The turns of a path are in range. -/
+def inRange : List Step → Bool
+  | [] => true
+  | s :: l => Bool.and (Nat.ble s.a' 8192) (inRange l)
 
 end SmallCover
