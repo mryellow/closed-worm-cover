@@ -1,0 +1,1 @@
+ACCEPTED: 992017 leaves, 248004 branches, 1502 parts, depth 17, 5 edges, 5 relations. S holds every closed curve of length 0.9885, by turns and shifts alone. Area of S 0.107554936, of the cover S/0.9885 0.110072035

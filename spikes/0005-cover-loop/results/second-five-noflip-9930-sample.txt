@@ -1,0 +1,1 @@
+ACCEPTED (0 branches with a flip): 11482041 leaves (57411 tested), 2870510 branches, least forced length 0.9930000, goal 0.993, cover of area 0.109076664

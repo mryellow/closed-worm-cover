@@ -1,0 +1,8 @@
+  1    1s curves  2 edges 9 above 0.4475878 best 0.4475878
+ 11   15s curves 60 edges 6 above 0.1517788 best 0.1517788
+ 21   24s curves 60 edges 5 above 0.1510129 best 0.1510129
+ 31   30s curves 60 edges 5 above 0.1504913 best 0.1504913
+ 41   37s curves 60 edges 5 above 0.1504532 best 0.1504532
+ 51   42s curves 60 edges 5 above 0.1504532 best 0.1504532
+FINAL 0.15045318 (in the run 0.15045318) scale 0.4808813 by a curve of 48 corners
+SHAPE 0.15045318 0.4282655,-0.0191670 0.0691675,0.1516565 -0.0312099,0.1570295 -0.4296395,0.0614466 0.0187865,-0.1806762

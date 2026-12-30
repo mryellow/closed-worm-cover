@@ -1,0 +1,7 @@
+
+running 1 test
+test c5_best_angle_is_not_missed ... 900 compared: direct scan above by 2.220446049250313e-16, under by 1.522192612004547e-2, grids differ by 1.1102230246251565e-15
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.35s
+

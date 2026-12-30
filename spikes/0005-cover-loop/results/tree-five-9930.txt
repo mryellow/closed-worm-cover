@@ -1,0 +1,2 @@
+area 0.1066765, 4 relations, goal 0.993: a cover of area 0.1081858
+170s: 18 of 400 parts are written

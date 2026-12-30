@@ -1,0 +1,10 @@
+//! tree-check <dir> <threads>: reads shape.txt, top and the parts it names.
+use std::sync::{atomic::*, Mutex}; use tree_check::*;
+fn main() { let a: Vec<String> = std::env::args().collect(); let d = std::path::PathBuf::from(&a[1]); let th: usize = a[2].parse().unwrap(); let (s, goal) = parse(&std::fs::read_to_string(d.join("shape.txt")).unwrap()); let rel = relations(&s); assert!(!rel.is_empty());
+    let r = Reader { s: &s, rel: &rel, goal }; let mut parts = vec![]; let mut c = match r.read(&std::fs::read(d.join("top")).unwrap(), &[], &mut |i, p| parts.push((i, p.to_vec()))) { Ok(c) => c, Err(e) => { println!("REFUSED in top: {e}"); std::process::exit(1) } };
+    let next = AtomicUsize::new(0); let bad = AtomicBool::new(false); let all = Mutex::new(vec![]);
+    std::thread::scope(|sc| for _ in 0..th { sc.spawn(|| loop { let i = next.fetch_add(1, Ordering::Relaxed); if i >= parts.len() || bad.load(Ordering::Relaxed) { break; } let (n, p) = &parts[i];
+        let e = std::fs::read(d.join(format!("part-{n}"))).map_err(|e| e.to_string()).and_then(|b| r.read(&b, p, &mut |_, _| panic!("a part names another part"))); match e { Ok(c) => all.lock().unwrap().push(c), Err(e) => { println!("REFUSED in part {n}: {e}"); bad.store(true, Ordering::Relaxed); } } }); });
+    if bad.load(Ordering::Relaxed) { std::process::exit(1); } let all = all.into_inner().unwrap(); assert_eq!(all.len(), parts.len()); for x in all { c.leaves += x.leaves; c.branches += x.branches; c.flips += x.flips; c.depth = c.depth.max(x.depth); }
+    let k = rel.len() as u64; assert_eq!(c.leaves, 1 + c.branches * (k - 1) , "a tree in which each branch has {k} children"); 
+    let area = area_up(&s) / 2f64.powi(2 * UNIT as i32 + 1); let g = goal as f64 / 1e4; println!("ACCEPTED: {} leaves, {} branches, {} parts, depth {}, {} edges, {k} relations. S holds every closed curve of length {g}, {}. Area of S {area:.9}, of the cover S/{g} {:.9}", c.leaves, c.branches, parts.len(), c.depth, s.n.len(), if c.flips == 0 { "by turns and shifts alone".to_string() } else { format!("with flips ({} branches name one)", c.flips) }, area / g / g); }

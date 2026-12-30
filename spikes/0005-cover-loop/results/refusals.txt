@@ -1,0 +1,8 @@
+ACCEPTED: 16486 leaves, 2355 branches, 4
+refused: a higher goal (REFUSED in top: leaf 0 does not reach the goal: [(Turn { flip: fals)
+refused: one edge moved in by 1% (REFUSED in top: leaf 6 does not reach the goal: [(Turn { flip: fals)
+refused: a missing part (REFUSED in part 7: No such file or directory (os error 2))
+refused: two parts swapped (REFUSED in part 3: leaf 0 does not reach the goal: [(Turn { flip: f)
+refused: a part cut short (REFUSED in part 5: the file ends early)
+refused: a byte too many (REFUSED in part 5: bytes left over)
+refused: a turn changed (REFUSED in part 9: leaf 0 does not reach the goal: [(Turn { flip: f)

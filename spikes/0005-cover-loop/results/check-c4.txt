@@ -1,0 +1,9 @@
+
+running 2 tests
+test c4_parallel_edges ... hexagon: 150 smooth (0 wrong), 50 with a jump
+ok
+test c4_slopes ... 60 of each, worst [1.6068305797034554e-8, 3.996306827502849e-5, 4.894601390859066e-11]
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.11s
+

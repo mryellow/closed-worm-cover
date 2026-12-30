@@ -1,0 +1,2 @@
+goes on: 62 of 3001 parts were tested, 0 begun
+ACCEPTED (458574 branches with a flip): 2771689 leaves (2771689 tested), 923896 branches, least forced length 0.9950000, goal 0.995, cover of area 0.107751300

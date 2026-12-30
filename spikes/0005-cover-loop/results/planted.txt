@@ -1,0 +1,5 @@
+fault 2 caught by c4_slopes
+fault 1 caught by c1
+fault 3 caught by c5
+fault 5 caught by c4_slopes
+fault 4 caught by c3

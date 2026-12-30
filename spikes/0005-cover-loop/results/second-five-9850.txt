@@ -1,0 +1,1 @@
+ACCEPTED: 59092 leaves (59092 tested), 19697 branches, least forced length 0.9850000, goal 0.985, cover of area 0.109950249

@@ -1,0 +1,20 @@
+  1    0s curves  2 edges 6 above 0.1102257 best 0.1102257
+ 11    3s curves  9 edges 6 above 0.1095602 best 0.1077368
+ 21    6s curves 30 edges 6 above 0.1095626 best 0.1077368
+ 31    8s curves 13 edges 6 above 0.1095637 best 0.1077368
+ 41   10s curves 11 edges 6 above 0.1096021 best 0.1077368
+ 51   13s curves 20 edges 6 above 0.1078362 best 0.1074164
+ 61   16s curves 13 edges 6 above 0.1082966 best 0.1073402
+ 71   20s curves 60 edges 6 above 0.1069504 best 0.1066218
+ 81   24s curves 60 edges 6 above 0.1104656 best 0.1066218
+ 91   27s curves 44 edges 6 above 0.1075312 best 0.1066218
+101   29s curves  4 edges 6 above 0.1089537 best 0.1066218
+111   31s curves 60 edges 6 above 0.1070186 best 0.1066218
+121   34s curves 48 edges 6 above 0.1078849 best 0.1066218
+131   37s curves 60 edges 6 above 0.1075895 best 0.1066218
+141   39s curves 14 edges 6 above 0.1071833 best 0.1066218
+151   41s curves 60 edges 6 above 0.1074184 best 0.1063014
+161   43s curves  5 edges 6 above 0.1084407 best 0.1063014
+171   45s curves 53 edges 6 above 0.1084265 best 0.1063014
+FINAL 0.10757721 (in the run 0.10630135) scale 1.0327020 by a curve of 10 corners
+SHAPE 0.10757721 0.1818173,0.0702954 0.0939049,0.1431336 -0.2059332,0.1605306 -0.1984586,-0.0204088 -0.0541173,-0.1696004 0.1675475,-0.1795884

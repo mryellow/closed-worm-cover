@@ -1,0 +1,22 @@
+area 0.1066765, 4 relations, goal 0.985: a cover of area 0.1099502
+     4s parts 20 of 400, 0.1 MB in this run
+     7s parts 40 of 400, 0.2 MB in this run
+    10s parts 60 of 400, 0.2 MB in this run
+    13s parts 80 of 400, 0.3 MB in this run
+    15s parts 100 of 400, 0.4 MB in this run
+    17s parts 120 of 400, 0.5 MB in this run
+    21s parts 140 of 400, 0.5 MB in this run
+    25s parts 160 of 400, 0.6 MB in this run
+    32s parts 180 of 400, 0.7 MB in this run
+    34s parts 200 of 400, 0.8 MB in this run
+    39s parts 220 of 400, 0.9 MB in this run
+    42s parts 240 of 400, 1.0 MB in this run
+    47s parts 260 of 400, 1.1 MB in this run
+    50s parts 280 of 400, 1.2 MB in this run
+    54s parts 300 of 400, 1.3 MB in this run
+    56s parts 320 of 400, 1.3 MB in this run
+    62s parts 340 of 400, 1.4 MB in this run
+    65s parts 360 of 400, 1.5 MB in this run
+    72s parts 380 of 400, 1.6 MB in this run
+    87s parts 400 of 400, 1.7 MB in this run
+87s: 400 of 400 parts are written. Complete

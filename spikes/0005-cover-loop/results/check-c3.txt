@@ -1,0 +1,9 @@
+
+running 1 test
+0.09632625 want 0.0963304; within 1e-7 of it: 1500
+0.10043369 want 0.10044; within 1e-7 of it: 571
+0.10240204 want 0.102399965; within 1e-7 of it: 10
+test c3_known_hulls ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 20.22s
+

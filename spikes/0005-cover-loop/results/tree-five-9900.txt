@@ -1,0 +1,5 @@
+area 0.1066765, 4 relations, goal 0.99: a cover of area 0.1088424
+     2s parts 20 of 402, 0.0 MB in this run
+    10s parts 40 of 402, 0.2 MB in this run
+    29s parts 60 of 402, 0.4 MB in this run
+   147s parts 80 of 402, 0.7 MB in this run

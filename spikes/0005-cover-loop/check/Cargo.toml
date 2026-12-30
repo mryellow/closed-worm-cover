@@ -1,0 +1,11 @@
+[package]
+name = "tree-check"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "tree_check"
+
+[profile.release]
+overflow-checks = true
+lto = true

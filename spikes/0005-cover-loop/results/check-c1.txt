@@ -1,0 +1,7 @@
+
+running 1 test
+test c1_fit_agrees_with_direct ... 3000 fits, worst difference 1.5458641613658463e-15
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.02s
+

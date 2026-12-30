@@ -1,0 +1,18 @@
+[package]
+name = "cover-loop"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "cover"
+
+[dependencies]
+tree-check = { path = "check" }
+
+[profile.release]
+overflow-checks = true
+lto = true
+codegen-units = 1
+
+[profile.test]
+opt-level = 3
