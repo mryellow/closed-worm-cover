@@ -44,6 +44,6 @@ To compare the proof with the statement, and replay it apart from the build: `la
 - **Planted faults.** `lean/faults_cover.sh` spoils one real part in twelve ways: a leaf with no weights, a changed weight, two vectors exchanged, one named twice, an order that starts late, two wrong centres, a step left out, another relation, a changed reflection, a turn out of
   range and another turn. The kernel refuses each, and accepts the part as it stands.
 - **The statement.** Its definitions are word for word those of `lean/Challenge.lean`, apart from one sentence of a comment.
-- **The comparator.** Not finished yet: `lake comparator --config=comparator-cover.json` is running.
+- **The comparator.** `lake comparator` builds both in a sandbox, finds the statement and the axioms in order, and replays the proof in Lean's kernel: "Your solution is okay!" It took 31 minutes on the same laptop.
 - **Deviations.** The library uses `ConvexCover/Area.lean` for the area of a triangle, as well as the definitions. `docs/0008` §8 bounds the pentagon by three closed triangles. In Lean each of these lies in an open one that is larger by 1/100000, which the bound has room for.
 - **Not done.** No second kernel was run. The registry's check was not run for this theorem.
