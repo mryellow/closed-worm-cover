@@ -27,4 +27,8 @@ Numbered gaps. Numbers are never reused; a closed item stays, marked closed, wit
    Their trees are in its `certificates/`, on this machine only. The second checker has tested only 1 leaf in 200 of the tree for 0.109077: `./queue.sh 2 2` goes on with the rest.
    The same pentagon at the goal 0.985 is proved in Lean to be a cover of area less than 0.10996 (`docs/0009_LEAN_COVER_RESULT.md`), which does not rest on `ARGUMENT.md`.
 13. **Open.** The Lean proof of the small cover stops at 0.10996. By the kernel's time for a leaf (about 25 ms), 0.108186 with 943,441 leaves would take about 7 hours of processor time and 0.107752 about 19, and the sources about 180 and 530 MB, which is too much for git as they are.
-14. **Open.** `lean/formalization.yaml` and the registry's workflow name only the lower bound. If the small cover is to be submitted too, both need it added.
+   The hexagon of item 15 is smaller than both and is proved, so nothing is gained by going on.
+14. **Open.** `lean/formalization.yaml` and the registry's workflow name only the lower bound. If a small cover is to be submitted too (`docs/0011`, or `docs/0009`), both need it added.
+15. **Closed** 2026-12-31: a cover of area less than 0.1075 is proved in Lean (`docs/0011_LEAN_TWO_CUTS_RESULT.md`), from the 6,750 leaves of `TWO.md` in the sister repo `closed-worm-criterion`.
+16. **Open.** The smallest cover known here, 0.106901, is in the sister repo (`SECOND_DIP.md`). Its checker uses floating point with a margin of 1e-6, and no mathematician has read it.
+   In Lean, 0.107046 of the same repo comes first: it has about 11 times as many leaves as the 0.1075 proved here, by the same kind of argument, but its file was not kept.

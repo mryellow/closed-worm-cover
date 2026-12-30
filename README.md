@@ -4,7 +4,8 @@ A lower bound for convex covers of closed unit curves, a variant of Moser's worm
 
 **What is the least area of a convex shape that can cover every closed curve of length 1**, if the curves may be moved, turned and flipped?
 The exact answer is not known. The best published lower bound found is 0.1. This repo holds two better ones: 0.1004, proved in Lean, and 0.1023, by an
-argument on paper and a computer check of 61 million cases. It also holds three covers smaller than the best published one found: one of area under 0.10996, proved in Lean, and two smaller ones that are not.
+argument on paper and a computer check of 61 million cases. It also holds four covers smaller than the best published one found. The smallest of them, of area under 0.1075, is proved in Lean.
+The smallest cover we know of, 0.106901, is in the sister repo [closed-worm-criterion](https://github.com/mryellow/closed-worm-criterion). It is not proved in Lean.
 
 | Bound | Value | Source |
 |---|---|---|
@@ -12,12 +13,14 @@ argument on paper and a computer check of 61 million cases. It also holds three 
 | More than, **proved in Lean** | 0.1004 | this repo, [`lean/`](lean) and [`docs/0006_LEAN_RESULT.md`](docs/0006_LEAN_RESULT.md) |
 | More than, **not yet read by a mathematician** | 0.1023 | this repo, [`docs/0004_RESULT.md`](docs/0004_RESULT.md) |
 | At most | about 0.1102299 | Wichiramala, 2018, [arXiv:1801.08405](https://arxiv.org/abs/1801.08405) |
+| Less than, **proved in Lean** | 0.1075 | this repo, a hexagon found in the sister repo, [`lean/`](lean) and [`docs/0011_LEAN_TWO_CUTS_RESULT.md`](docs/0011_LEAN_TWO_CUTS_RESULT.md) |
 | Less than, **proved in Lean** | 0.10996 | this repo, a pentagon, [`lean/`](lean) and [`docs/0009_LEAN_COVER_RESULT.md`](docs/0009_LEAN_COVER_RESULT.md) |
 | At most, **not yet read by a mathematician** | 0.107752 | this repo, the same pentagon made smaller, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
+| At most, **not yet read by a mathematician**, checked in floating point | 0.106901 | the sister repo, a hexagon, [`SECOND_DIP.md`](https://github.com/mryellow/closed-worm-criterion/blob/master/SECOND_DIP.md) |
 | At most, with no curve flipped, **not yet read by a mathematician** | 0.109077 | this repo, another pentagon, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
 
-**Status.** The arguments, the programs and the Lean proof were written and reviewed with AI tools (Claude and Codex). For 0.1004 and 0.10996, Lean checks the whole proof,
-so a reader has only to agree that [`lean/Challenge.lean`](lean/Challenge.lean) and [`lean/ChallengeCover.lean`](lean/ChallengeCover.lean), of about 40 lines each, say the right thing. For 0.1023, 0.107752 and 0.109077, no mathematician has checked
+**Status.** The arguments, the programs and the Lean proof were written and reviewed with AI tools (Claude and Codex). For 0.1004, 0.1075 and 0.10996, Lean checks the whole proof,
+so a reader has only to agree that [`lean/Challenge.lean`](lean/Challenge.lean), [`lean/ChallengeTwoCuts.lean`](lean/ChallengeTwoCuts.lean) and [`lean/ChallengeCover.lean`](lean/ChallengeCover.lean), of about 40 lines each, say the right thing. For 0.1023, 0.107752, 0.106901 and 0.109077, no mathematician has checked
 the arguments yet, so do not cite those bounds as established. Corrections are welcome.
 
 ## How it works
@@ -35,6 +38,8 @@ The Lean proof of 0.1004 uses the curves of the 2020 result. There the certifica
 For the two pentagons the aim is the reverse: to show that every closed curve of length 1 fits. A tree of cases does this with no list of curves, and a separate program in whole numbers checks each tree.
 The argument is in [`spikes/0005-cover-loop/ARGUMENT.md`](spikes/0005-cover-loop/ARGUMENT.md). The trees are too large for git, and the commands that write them are in the spike.
 For 0.10996 the tree is small enough to be part of a Lean proof.
+
+The hexagon of area less than 0.1075 has a tree of only 6,750 cases, against 59,092. Each case adds up facts about the width of a curve in 144 directions, and shows that a curve which does not fit is longer than 1. The argument is in [`docs/0010_LEAN_TWO_CUTS.md`](docs/0010_LEAN_TWO_CUTS.md).
 
 ![The pentagon of area less than 0.10996 with five closed curves in it, and the smaller pentagon of area 0.107752](docs/images/pentagon.svg)
 
@@ -106,6 +111,13 @@ lake build SolutionCover
 printf 'import SolutionCover\n#print axioms ConvexCover.exists_area_lt' | lake env lean --stdin    # propext, Classical.choice, Quot.sound
 ```
 
+**The Lean proof of a cover of area under 0.1075.** The same, with other names. It took 7 minutes on the same laptop, once the files of the last one were there:
+
+```bash
+lake build SolutionTwoCuts
+printf 'import SolutionTwoCuts\n#print axioms ConvexCover.exists_area_lt_two_cuts' | lake env lean --stdin    # propext, Classical.choice, Quot.sound
+```
+
 **The checker, for 0.1.** This needs Rust 1.84 or later. It writes and checks a certificate for the bound 0.1, in a few seconds:
 
 ```bash
@@ -126,6 +138,8 @@ The certificate for 0.1023 takes about 16 minutes to write, 2 minutes to check, 
 | [`docs/0005_LEAN_PROOF.md`](docs/0005_LEAN_PROOF.md) | how that proof goes |
 | [`lean/ChallengeCover.lean`](lean/ChallengeCover.lean) | the theorem on a small cover that is proved in Lean |
 | [`docs/0008_LEAN_COVER.md`](docs/0008_LEAN_COVER.md) | how that proof goes |
+| [`lean/ChallengeTwoCuts.lean`](lean/ChallengeTwoCuts.lean) | the theorem on a smaller cover that is proved in Lean |
+| [`docs/0010_LEAN_TWO_CUTS.md`](docs/0010_LEAN_TWO_CUTS.md) | how that proof goes |
 | [`docs/0004_RESULT.md`](docs/0004_RESULT.md) | the bound 0.1023, what it rests on, and how to check it |
 | [`docs/0001_BOUND_ARGUMENT.md`](docs/0001_BOUND_ARGUMENT.md) | the mathematics |
 | [`docs/0002_CERTIFICATE_AND_CHECKER.md`](docs/0002_CERTIFICATE_AND_CHECKER.md) | what is trusted, and what the checker accepts |
@@ -133,6 +147,7 @@ The certificate for 0.1023 takes about 16 minutes to write, 2 minutes to check, 
 | [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) | the smaller covers, and the search that led to them |
 | [`spikes/0006-no-search`](spikes/0006-no-search/README.md) | what can be done without a search, and the 47 curves |
 | [`spikes/0007-all-shapes`](spikes/0007-all-shapes/README.md) | one argument for all shapes, how far it goes, and what failed |
+| [closed-worm-criterion](https://github.com/mryellow/closed-worm-criterion) | the sister repo: which shapes of a family are covers, by one argument for all curves, and smaller covers |
 | [`MEMORY.md`](MEMORY.md) | what is still open |
 
 ## Licence
