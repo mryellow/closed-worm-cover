@@ -25,4 +25,4 @@ Numbered gaps. Numbers are never reused; a closed item stays, marked closed, wit
 11. **Open.** `docs/0007_CORNER_CUT_AT_45.md` is a Draft. It has not been through the review loop, and no mathematician has read it.
 12. **Open.** The two covers of `spikes/0005-cover-loop` (0.107752, and 0.109077 with no flips) rest on its `ARGUMENT.md`, which has not been through the review loop and which no mathematician has read.
    Their trees are in its `certificates/`, on this machine only. The second checker has tested only 1 leaf in 200 of the tree for 0.109077: `./queue.sh 2 2` goes on with the rest.
-   For a proof in Lean of a cover smaller than the published one, `spikes/0008-lean-cover` has both lemmas proved and the kernel's time measured. Next is a design doc for what its section "What is left" lists.
+   For a proof in Lean of a cover smaller than the published one, `spikes/0008-lean-cover` has both lemmas proved and the kernel's time measured. The design is `docs/0008_LEAN_COVER.md` (Canonical), and its statement `lean/ChallengeCover.lean`. It is not built yet.
