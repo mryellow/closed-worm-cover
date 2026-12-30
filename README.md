@@ -36,6 +36,8 @@ For the two pentagons the aim is the reverse: to show that every closed curve of
 The argument is in [`spikes/0005-cover-loop/ARGUMENT.md`](spikes/0005-cover-loop/ARGUMENT.md). The trees are too large for git, and the commands that write them are in the spike.
 For 0.10996 the tree is small enough to be part of a Lean proof.
 
+![The pentagon of area less than 0.10996 with five closed curves in it, and the smaller pentagon of area 0.107752](docs/images/pentagon.svg)
+
 ## Where the two bounds meet
 
 For all convex shapes the least area is not known. For a few narrow families of shapes it is known exactly:
