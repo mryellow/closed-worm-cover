@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ChallengeCover",
+  "solution_module": "SolutionCover",
+  "theorem_names": ["ConvexCover.exists_area_lt"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
