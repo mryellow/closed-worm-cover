@@ -1,0 +1,7 @@
+drop: refused, AssertionError leaf 11929 has no room: -4.734e-01
+less: refused, AssertionError leaf 11929 has no room: -1.137e-01
+more: refused, AssertionError leaf 11929 has no room: -1.037e+01
+shift: refused, AssertionError leaf 11929 has no room: -3.150e+02
+kind: refused, AssertionError 
+branch: refused, AssertionError leaf 12107 has no room: -3.259e+02
+child: refused, AssertionError leaf 11929 has no room: -9.670e+00

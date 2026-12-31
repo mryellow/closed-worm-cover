@@ -8,15 +8,19 @@ if len(sys.argv)>3: at=int(sys.argv[3])
 else: at=min(((check(o,p,convert(o,p,it)),i) for i,(p,it) in enumerate(W) if i%7==0 and any(t[:5]=='r,-1,' for t in it)))[1]
 p,it=W[at]; l=convert(o,p,it); assert check(o,p,l)>0; asis=lean(p,l); T=[]                       # (name, what must come out, leaf)
 def put(n,s,want='false'): assert want=='true' or s!=asis,n; T.append((n,want,s))
-def edit(n,part,i,f): m=copy.deepcopy(l); m[part][i]=f(m[part][i]); put(n,lean(p,m))
+def edit(n,part,i,f): m=copy.deepcopy(l); m[part][i]=f(m[part][i]); put(n,lean(p,m)); small(n,m)
+def small(n,m):
+    """a changed weight has to cost more than the room of the leaf, or the changed leaf is as true as the leaf"""
+    if n in('row-less','row-more','place-less','place-more','convexity'): assert check(o,p,m)<=0,'%s is no fault: the leaf has room for it'%n
 put('asis',asis,'true')
-up=lambda q:(*q[:-1],q[-1]*101//100); dn=lambda q:(*q[:-1],q[-1]*99//100)
+room=check(o,p,l); assert room<P*M//50                                # a change of a weight is 10%, and small() asserts that it costs more than the room
+up=lambda q:(*q[:-1],q[-1]*11//10); dn=lambda q:(*q[:-1],q[-1]*9//10)
 plus=[i for i,r in enumerate(l[0]) if r[0]!=31 and r[1]==0]; ends=[i for i,r in enumerate(l[0]) if r[0]==31]; no=[i for i,r in enumerate(l[0]) if r[0]!=31 and r[1]>0]; big=lambda I:max(I,key=lambda i:l[0][i][-1])
 edit('row-less',0,big(plus),dn); edit('row-more',0,big(plus),up); edit('row-none',0,big(plus),lambda q:(*q[:-1],0))
 if ends: edit('end-more',0,big(ends),lambda q:(*q[:-1],q[-1]*2)); edit('end-of-a-later-circuit',0,big(ends),lambda q:(31,4*p[0][3]+q[1]%4,q[2]))
 if no: edit('not-row-left-out',0,big(no),lambda q:(*q[:-1],0)); edit('not-row-of-what-is-broken',0,big(no),lambda q:(q[0],p[q[0]][3]+1,q[2]))
 edit('ghost-step',0,big(plus),lambda q:(30,q[1],q[2]))
-j=max(range(144),key=lambda j:l[3][j]); edit('place-less',3,j,lambda w:w*99//100); edit('place-more',3,j,lambda w:w*101//100); edit('place-huge',3,j,lambda w:2**47 if w<2**47 else 0)
+j=max(range(144),key=lambda j:l[3][j]); edit('place-less',3,j,lambda w:w*9//10); edit('place-more',3,j,lambda w:w*11//10); edit('place-huge',3,j,lambda w:2**47 if w<2**47 else 0)
 if l[1]: i=max(range(len(l[1])),key=lambda i:l[1][i][3]); edit('convexity',1,i,dn); edit('neighbour',1,i,lambda q:(q[0],q[1]-1 if q[1]>1 else q[1]+1,*q[2:])); edit('far-neighbour',1,i,lambda q:(q[0],31,31,q[3]))
 if l[2]: edit('width',2,max(range(len(l[2])),key=lambda i:l[2][i][1]),lambda q:(q[0],q[1]*2))
 s=max((l[0][i] for i in plus),key=lambda q:q[-1])[0]; x,n,h,k=p[s]

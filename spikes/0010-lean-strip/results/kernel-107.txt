@@ -1,0 +1,100 @@
+23858 leaves of 23858 in 48 files, 1692 bytes a leaf. On another laptop (i7-8550U), two at a time, with other work running
+== Const: exit 0, 4.678 s, of the processor 1.428 s
+== Leaf: exit 0, 2.407 s, of the processor 1.821 s
+== Data0: exit 0, 67.769 s, of the processor 53.845 s
+'_private.Data0.0.Strip.ok0' depends on axioms: [propext]
+== Data1: exit 0, 68.805 s, of the processor 54.918 s
+'_private.Data1.0.Strip.ok1' depends on axioms: [propext]
+== Data3: exit 0, 46.386 s, of the processor 38.246 s
+'_private.Data3.0.Strip.ok3' depends on axioms: [propext]
+== Data2: exit 0, 49.029 s, of the processor 39.502 s
+'_private.Data2.0.Strip.ok2' depends on axioms: [propext]
+== Data4: exit 0, 58.619 s, of the processor 49.366 s
+'_private.Data4.0.Strip.ok4' depends on axioms: [propext]
+== Data5: exit 0, 58.564 s, of the processor 48.547 s
+'_private.Data5.0.Strip.ok5' depends on axioms: [propext]
+== Data6: exit 0, 52.767 s, of the processor 44.503 s
+'_private.Data6.0.Strip.ok6' depends on axioms: [propext]
+== Data7: exit 0, 51.600 s, of the processor 43.624 s
+'_private.Data7.0.Strip.ok7' depends on axioms: [propext]
+== Data9: exit 0, 53.877 s, of the processor 44.399 s
+'_private.Data9.0.Strip.ok9' depends on axioms: [propext]
+== Data8: exit 0, 54.483 s, of the processor 44.991 s
+'_private.Data8.0.Strip.ok8' depends on axioms: [propext]
+== Data11: exit 0, 58.178 s, of the processor 49.772 s
+'_private.Data11.0.Strip.ok11' depends on axioms: [propext]
+== Data10: exit 0, 59.735 s, of the processor 50.158 s
+'_private.Data10.0.Strip.ok10' depends on axioms: [propext]
+== Data12: exit 0, 44.000 s, of the processor 37.195 s
+'_private.Data12.0.Strip.ok12' depends on axioms: [propext]
+== Data13: exit 0, 43.783 s, of the processor 36.926 s
+'_private.Data13.0.Strip.ok13' depends on axioms: [propext]
+== Data14: exit 0, 56.162 s, of the processor 45.165 s
+'_private.Data14.0.Strip.ok14' depends on axioms: [propext]
+== Data15: exit 0, 58.004 s, of the processor 46.182 s
+'_private.Data15.0.Strip.ok15' depends on axioms: [propext]
+== Data16: exit 0, 59.367 s, of the processor 49.956 s
+'_private.Data16.0.Strip.ok16' depends on axioms: [propext]
+== Data17: exit 0, 58.138 s, of the processor 49.044 s
+'_private.Data17.0.Strip.ok17' depends on axioms: [propext]
+== Data18: exit 0, 29.825 s, of the processor 25.123 s
+'_private.Data18.0.Strip.ok18' depends on axioms: [propext]
+== Data19: exit 0, 30.609 s, of the processor 25.455 s
+'_private.Data19.0.Strip.ok19' depends on axioms: [propext]
+== Data20: exit 0, 31.019 s, of the processor 25.646 s
+'_private.Data20.0.Strip.ok20' depends on axioms: [propext]
+== Data21: exit 0, 30.569 s, of the processor 25.466 s
+'_private.Data21.0.Strip.ok21' depends on axioms: [propext]
+== Data22: exit 0, 29.592 s, of the processor 25.052 s
+'_private.Data22.0.Strip.ok22' depends on axioms: [propext]
+== Data23: exit 0, 29.341 s, of the processor 24.801 s
+'_private.Data23.0.Strip.ok23' depends on axioms: [propext]
+== Data24: exit 0, 33.381 s, of the processor 28.086 s
+'_private.Data24.0.Strip.ok24' depends on axioms: [propext]
+== Data25: exit 0, 33.599 s, of the processor 28.432 s
+'_private.Data25.0.Strip.ok25' depends on axioms: [propext]
+== Data26: exit 0, 32.028 s, of the processor 26.908 s
+'_private.Data26.0.Strip.ok26' depends on axioms: [propext]
+== Data27: exit 0, 32.017 s, of the processor 26.527 s
+'_private.Data27.0.Strip.ok27' depends on axioms: [propext]
+== Data28: exit 0, 32.451 s, of the processor 27.750 s
+'_private.Data28.0.Strip.ok28' depends on axioms: [propext]
+== Data29: exit 0, 32.942 s, of the processor 27.643 s
+'_private.Data29.0.Strip.ok29' depends on axioms: [propext]
+== Data30: exit 0, 33.445 s, of the processor 27.891 s
+'_private.Data30.0.Strip.ok30' depends on axioms: [propext]
+== Data31: exit 0, 32.785 s, of the processor 27.775 s
+'_private.Data31.0.Strip.ok31' depends on axioms: [propext]
+== Data32: exit 0, 35.842 s, of the processor 29.480 s
+'_private.Data32.0.Strip.ok32' depends on axioms: [propext]
+== Data33: exit 0, 35.738 s, of the processor 30.287 s
+'_private.Data33.0.Strip.ok33' depends on axioms: [propext]
+== Data34: exit 0, 35.389 s, of the processor 29.895 s
+'_private.Data34.0.Strip.ok34' depends on axioms: [propext]
+== Data35: exit 0, 35.643 s, of the processor 30.620 s
+'_private.Data35.0.Strip.ok35' depends on axioms: [propext]
+== Data36: exit 0, 35.854 s, of the processor 31.042 s
+'_private.Data36.0.Strip.ok36' depends on axioms: [propext]
+== Data37: exit 0, 35.358 s, of the processor 30.293 s
+'_private.Data37.0.Strip.ok37' depends on axioms: [propext]
+== Data38: exit 0, 32.385 s, of the processor 27.373 s
+'_private.Data38.0.Strip.ok38' depends on axioms: [propext]
+== Data39: exit 0, 32.170 s, of the processor 27.139 s
+'_private.Data39.0.Strip.ok39' depends on axioms: [propext]
+== Data40: exit 0, 32.517 s, of the processor 27.104 s
+'_private.Data40.0.Strip.ok40' depends on axioms: [propext]
+== Data41: exit 0, 33.463 s, of the processor 27.324 s
+'_private.Data41.0.Strip.ok41' depends on axioms: [propext]
+== Data42: exit 0, 34.522 s, of the processor 28.697 s
+'_private.Data42.0.Strip.ok42' depends on axioms: [propext]
+== Data43: exit 0, 33.702 s, of the processor 28.326 s
+'_private.Data43.0.Strip.ok43' depends on axioms: [propext]
+== Data44: exit 0, 34.969 s, of the processor 29.651 s
+'_private.Data44.0.Strip.ok44' depends on axioms: [propext]
+== Data45: exit 0, 34.785 s, of the processor 29.909 s
+'_private.Data45.0.Strip.ok45' depends on axioms: [propext]
+== Data46: exit 0, 31.183 s, of the processor 26.011 s
+'_private.Data46.0.Strip.ok46' depends on axioms: [propext]
+== Data47: exit 0, 31.070 s, of the processor 26.392 s
+'_private.Data47.0.Strip.ok47' depends on axioms: [propext]
+finished, exit 0

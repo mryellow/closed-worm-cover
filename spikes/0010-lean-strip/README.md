@@ -4,7 +4,7 @@ Question: `STRIP.md` in the sister repo [closed-worm-criterion](https://github.c
 Can Lean's kernel check the same proof, for that hexagon or a larger one of area at most 0.1072, with no axiom beyond its usual three and no `native_decide`?
 
 Answer (2026-12-31): **not by the proof of `STRIP.md`, but yes by that of `docs/0010`, with one change.** Lean's kernel accepts all 13,445 leaves for the hexagon of area 0.1072, in 6 minutes of processor time.
-For area 0.1070 there are 28,864 leaves. Two checks in whole numbers accept them all, and the kernel accepts a sample of 298.
+It also accepts all 23,858 leaves for a hexagon of area 0.1069936, which is the one of the design doc, `docs/0012`.
 This does not prove the theorem. What is left is in "What is left".
 
 - **The change:** the cuts need not be parallel, so five circuits stop a curve and not three strips. A branch asks at one half turn, and not at a turn and its half turn together. That makes smaller trees.
@@ -65,7 +65,7 @@ At place 0 the width is at most A. The mirror image and the half turn carry the 
 **S1: 13,445 leaves at area 0.1072, so under the limit of 30,000.** `check.py` accepts the whole tree, and `whole.py` accepts it again in the whole numbers of the Lean check, with every rounding counted against it. The least room is 6.0e-6 of the sum over the places.
 Seven planted faults in the tree are refused (`results/check-1072.txt`, `results/check-faults-1072.txt`, `results/whole-1072.txt`).
 
-**The same at area 0.1070: 28,864 leaves, just under the limit.** Both programs accept the whole tree, with least room 6.9e-6, and the seven faults are refused (`results/*-1070.txt`). So 0.0002 less area costs about twice the leaves. A smaller area was not tried: it would be over the limit.
+**The same at area 0.1070: 28,864 leaves, just under the limit.** Both programs accept the whole tree, with least room 6.9e-6, and the seven faults are refused (`results/*-1070.txt`). A smaller area was not tried.
 
 How the other starts did, on the same hexagon made larger:
 
@@ -98,14 +98,33 @@ In three leaves, 45 planted faults, 3 wrong counts and 12 wrong constants are ea
 
 1. **The check of a leaf is right.** `lean/TwoCuts/Sound.lean` proves it for the old rows. The convexities, the widths and the last step are the same. The rows are new.
 2. **A branch has all its children,** from `shift_five`, and the rule of the earliest circuit at the four ends.
-3. **The area** of the hexagon, as in `lean/TwoCuts/Area.lean`. The two hexagons were made to have area 0.1072 and 0.1070 to within rounding, so a theorem with "less than" needs a bound a little larger, or a hexagon a little smaller and its tree again.
+3. **The area** of the hexagon, as in `lean/TwoCuts/Area.lean`. The two hexagons were made to have area 0.1072 and 0.1070 to within rounding, so a theorem with "less than" needs a bound a little larger, or a hexagon a little smaller and its tree again. The next section does the second.
 4. **The tree.** Here each leaf carries its own path, and nothing in Lean says that the paths make up a whole tree.
 
 The registry's second kernel took 2 hours for 6,750 leaves, so about 4 for the 13,445 and over 8 for the 28,864. Both are over the two hours or so that it has there (`docs/0011` §4).
 
+## A hexagon of area under 0.107
+
+The owner chose 0.1070 on 2026-12-31. For a theorem that says "less than 0.107" the hexagon is made smaller by 3 parts in 100,000, `heads/107.txt`. Its area is 0.1069936, and that of the slightly larger hexagon that Lean would measure is under 0.106997.
+
+Fixed before this run:
+
+| Outcome | What follows |
+|---|---|
+| At most 30,000 leaves, and both programs accept them all | It is the hexagon of the design doc |
+| More than 30,000, or a leaf is refused | The design doc says "less than 0.1071" with the hexagon and the tree of 0.1070 |
+
+**Result: 23,858 leaves at area 0.1069936, so it is the hexagon of the design doc.** That is fewer than the 28,864 of the slightly larger hexagon. So the size of a tree depends on the choices of the program that makes it, by a fifth or more, and says little about how much a small change of the area costs.
+`check.py` accepts the tree, with 5,048 branches, at most 28 deep, and least room 1.03e-5. The seven faults are refused. `whole.py` accepts every leaf, with least room 6.3e-6 (`results/*-107.txt`).
+
+**The kernel accepts all 23,858 leaves,** in 48 files of 39 MB. The number of leaves in each file is asserted and they add to 23,858, and the only axiom is `propext` (`results/kernel-107.txt`).
+It took 27.6 minutes of processor time on another laptop (i7-8550U) that was busy with other work, two files at a time. That is 69 ms a leaf, so not to be compared with the 27 ms at 0.1072, which is from another machine with less other work.
+In three leaves the kernel finds 42 planted faults, 3 wrong counts and 12 wrong constants false (`results/faults-107-*.txt`).
+
 ## What went wrong on the way
 
 - **The first fault script called three true cases faults.** The half turn of two parallel sides is the same condition, and two wrong constants were wrong by less than the room of the leaf (0.3%). Each fault is now a real one, and larger than the room.
+  It came back at area 0.107, where two leaves have more room (0.6%). The script now asserts that a changed weight costs more than the room of its leaf.
 - **Estimates of the size of a tree from random ways down were useless:** 9,303 ± 6,610 where the tree has 13,445. Only whole trees are quoted.
 
 ## How to run
@@ -120,4 +139,4 @@ python3 faults.py heads/1072.txt OUT.1 7180                # planted faults for 
 JOBS=2 ./build.sh Shift5 Origin; ./build.sh Axioms         # S3
 ```
 
-The tree is in `certificates/1072.xz` on this machine only (7.6 MB). Unpacked it has the SHA-256 a02d0400aea7a332cbd322f077e1258dcc96bf1464db6fe449618933713465b9. The one for 0.1070 is `certificates/1070.xz` (19 MB), 595 s with 2 processes, SHA-256 3c9d1ee3be642b5d8ed421eb4173d58aa98c4a00f6334ede89e0b961dbe02ac6. Another version of the solver may give another tree.
+The tree is in `certificates/1072.xz` on this machine only (7.6 MB). Unpacked it has the SHA-256 a02d0400aea7a332cbd322f077e1258dcc96bf1464db6fe449618933713465b9. The one for 0.1070 is `certificates/1070.xz` (19 MB), 595 s with 2 processes, SHA-256 3c9d1ee3be642b5d8ed421eb4173d58aa98c4a00f6334ede89e0b961dbe02ac6. The one of the design doc, `heads/107.txt`, is `certificates/107.xz` (13 MB), 531 s with 3 processes, SHA-256 3416afcc6be45e1b405dbf8723c36b34a0d3042216c47e8135894f006c0077a8. Another version of the solver may give another tree.
