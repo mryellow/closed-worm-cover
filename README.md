@@ -30,7 +30,7 @@ the arguments yet, so do not cite those bounds as established. Corrections are w
 
 A cover must contain a copy of each curve, so the least hull area of a few chosen curves, over every way of placing them, is a lower
 bound. The 2020 result used a circle, a segment and a rectangle. This repo uses two rectangles and a square in place of the one, and
-searches with sharper bounds.
+[a sharper search](#the-sharper-search).
 
 ![The five curves, and the tightest arrangement of them that was found](docs/images/geometry.svg)
 
@@ -50,6 +50,32 @@ The hexagon of area less than 0.1075 has a tree of only 6,750 cases, against 59,
 ![The hexagon of area less than 0.1075 with five closed curves in it, and the parallelogram that it is cut from](docs/images/hexagon.svg)
 
 The hexagon of area less than 0.107, in the picture at the top, is cut by two lines that are not parallel. The same argument, with other cases, needs 23,858 of them: [`docs/0012_LEAN_FIVE_CIRCUITS.md`](docs/0012_LEAN_FIVE_CIRCUITS.md).
+
+### The sharper search
+
+This is the search behind the lower bound 0.1023. It has to show that the hull of the five curves has area more than 0.1023 wherever they are placed.
+
+Fix the circle and keep the segment horizontal. Then 11 numbers say where the other curves are: two for the segment, and three for each of the two rectangles and the square. The search splits the range of these numbers into boxes. For each box it works out a floor, an area that the hull cannot go below anywhere in the box. If the floor is above the target, the box is done. If not, the box is cut in half and both halves are tried.
+
+**So the cost depends on how good the floor is.** The 2020 search takes the area at the centre of the box, and subtracts the most that the area could change on the way to the edge. For that it uses one fixed worst-case slope for each number, the same in every box ([arXiv:2004.03063](https://arxiv.org/abs/2004.03063), sections 3 and 4). This is simple, but near the tightest arrangement the area changes much more slowly than that, so the boxes have to be tiny.
+
+The search here gets its floor in three steps:
+
+1. **Follow one polygon.** Take the corners of the hull at one placement in the box, and follow those same corners as the curves move. The polygon they make stays inside the hull, so its area is never more than the hull's. The program checks that the corners stay in order over the whole box. Unlike the area of the hull, the area of this polygon is a smooth formula.
+2. **Use its real slopes.** Work out how fast that area changes at the centre of this box, and how the slopes themselves change, with a limit on what is left over.
+3. **Average several polygons.** At the tightest arrangement, a small move makes one polygon smaller and another one larger. The hull is at least as large as each of them, so it is at least as large as any weighted average. With the right weights the slopes cancel, and the floor stays close to the true area. Any weights give a valid floor, so the program may guess them.
+
+When the slopes cancel, halving a box makes the loss about four times smaller. With fixed slopes it is only two times smaller. That adds up:
+
+| Curves, with the circle and the segment | Target | Boxes with fixed slopes | Boxes here |
+|---|---|---|---|
+| The rectangle of the 2020 paper | 0.1 | 527,754,566, as that paper reports | 5,101 |
+| Two rectangles | 0.1005 | about 30 million million, an estimate with guessed slopes | 471,069 |
+| Two rectangles and the square | 0.1023 | not estimated | 60,977,603 |
+
+The first and last rows are certificates that the separate checker accepts. The middle row is from a trial in floating point, [`spikes/0001-sharper-bounds`](spikes/0001-sharper-bounds/README.md). The savings are what make room for more curves, and the extra curves are what raise the bound: the 2020 curves alone cannot go much beyond 0.1004.
+
+The proof that the floor is valid is in [`docs/0001_BOUND_ARGUMENT.md`](docs/0001_BOUND_ARGUMENT.md), sections 4 to 7. No mathematician has read it yet.
 
 ## Where the two bounds meet
 
