@@ -1,11 +1,12 @@
 # Palomar's own mechanical check, run on this repository. It submits nothing: it only shows whether a submission would pass.
+# One comparator configuration is one submission, so each theorem to be submitted has its own run.
 # To move to a newer version of their checks, change both copies of the commit to the same new one.
 name: Palomar preflight
 
 on:
   push:
     branches: [master]
-    paths: ["lean/**", "LICENSE", ".github/workflows/palomar-preflight.yml"]
+    paths: ["**.lean", "lean/**", "LICENSE", ".github/workflows/palomar-preflight.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,12 +18,19 @@ concurrency:
 
 jobs:
   palomar-preflight:
+    if: ${{ !github.event.repository.private }}  # the check fetches the repository without signing in
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {request_id: preflight001, comparator: comparator.json}
+          - {request_id: preflight002, comparator: comparator-two-cuts.json}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: preflight001
+      request_id: ${{ matrix.request_id }}
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"project_path":"lean","comparator_config_path":"lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"project_path":"lean","comparator_config_path":"lean/${{ matrix.comparator }}","authorization_relationship":"I am a responsible author or maintainer"}'
