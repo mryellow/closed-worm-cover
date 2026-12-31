@@ -4,7 +4,7 @@ A lower bound for convex covers of closed unit curves, a variant of Moser's worm
 
 **What is the least area of a convex shape that can cover every closed curve of length 1**, if the curves may be moved, turned and flipped?
 The exact answer is not known. The best published lower bound found is 0.1. This repo holds two better ones: 0.1004, proved in Lean, and 0.1023, by an
-argument on paper and a computer check of 61 million cases. It also holds four covers smaller than the best published one found. The smallest of them, of area under 0.1075, is proved in Lean.
+argument on paper and a computer check of 61 million cases. It also holds five covers smaller than the best published one found. The smallest of them, of area under 0.107, is proved in Lean.
 The smallest cover we know of, 0.1065942, is in the sister repo [closed-worm-criterion](https://github.com/mryellow/closed-worm-criterion). It is not proved in Lean.
 
 ![The hexagon of area less than 0.1075 with five closed curves in it, and the parallelogram that it is cut from](docs/images/hexagon.svg)
@@ -15,14 +15,15 @@ The smallest cover we know of, 0.1065942, is in the sister repo [closed-worm-cri
 | More than, **proved in Lean** | 0.1004 | this repo, [`lean/`](lean) and [`docs/0006_LEAN_RESULT.md`](docs/0006_LEAN_RESULT.md) |
 | More than, **not yet read by a mathematician** | 0.1023 | this repo, [`docs/0004_RESULT.md`](docs/0004_RESULT.md) |
 | At most | about 0.1102299 | Wichiramala, 2018, [arXiv:1801.08405](https://arxiv.org/abs/1801.08405) |
+| Less than, **proved in Lean** | 0.107 | this repo, a hexagon of the sister repo made larger, [`lean/`](lean) and [`docs/0013_LEAN_FIVE_CIRCUITS_RESULT.md`](docs/0013_LEAN_FIVE_CIRCUITS_RESULT.md) |
 | Less than, **proved in Lean** | 0.1075 | this repo, a hexagon found in the sister repo, [`lean/`](lean) and [`docs/0011_LEAN_TWO_CUTS_RESULT.md`](docs/0011_LEAN_TWO_CUTS_RESULT.md) |
 | Less than, **proved in Lean** | 0.10996 | this repo, a pentagon, [`lean/`](lean) and [`docs/0009_LEAN_COVER_RESULT.md`](docs/0009_LEAN_COVER_RESULT.md) |
 | At most, **not yet read by a mathematician** | 0.107752 | this repo, the same pentagon made smaller, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
 | At most, **not yet read by a mathematician**, checked in floating point | 0.1065942 | the sister repo, a hexagon, [`STRIP.md`](https://github.com/mryellow/closed-worm-criterion/blob/master/STRIP.md) |
 | At most, with no curve flipped, **not yet read by a mathematician** | 0.109077 | this repo, another pentagon, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
 
-**Status.** The arguments, the programs and the Lean proof were written and reviewed with AI tools (Claude and Codex). For 0.1004, 0.1075 and 0.10996, Lean checks the whole proof,
-so a reader has only to agree that [`lean/Challenge.lean`](lean/Challenge.lean), [`lean/ChallengeTwoCuts.lean`](lean/ChallengeTwoCuts.lean) and [`lean/ChallengeCover.lean`](lean/ChallengeCover.lean), of about 40 lines each, say the right thing. For 0.1023, 0.107752, 0.1065942 and 0.109077, no mathematician has checked
+**Status.** The arguments, the programs and the Lean proof were written and reviewed with AI tools (Claude and Codex). For 0.1004, 0.107, 0.1075 and 0.10996, Lean checks the whole proof,
+so a reader has only to agree that [`lean/Challenge.lean`](lean/Challenge.lean), [`lean/ChallengeFiveCircuits.lean`](lean/ChallengeFiveCircuits.lean), [`lean/ChallengeTwoCuts.lean`](lean/ChallengeTwoCuts.lean) and [`lean/ChallengeCover.lean`](lean/ChallengeCover.lean), of about 40 lines each, say the right thing. For 0.1023, 0.107752, 0.1065942 and 0.109077, no mathematician has checked
 the arguments yet, so do not cite those bounds as established. Corrections are welcome.
 
 ## How it works
@@ -45,6 +46,8 @@ For 0.10996 the tree is small enough to be part of a Lean proof.
 ![The pentagon of area less than 0.10996 with five closed curves in it, and the smaller pentagon of area 0.107752](docs/images/pentagon.svg)
 
 The hexagon of area less than 0.1075, in the picture at the top, has a tree of only 6,750 cases, against 59,092. Each case adds up facts about the width of a curve in 144 directions, and shows that a curve which does not fit is longer than 1. The argument is in [`docs/0010_LEAN_TWO_CUTS.md`](docs/0010_LEAN_TWO_CUTS.md).
+
+The hexagon of area less than 0.107 is cut by two lines that are not parallel. The same argument, with other cases, needs 23,858 of them: [`docs/0012_LEAN_FIVE_CIRCUITS.md`](docs/0012_LEAN_FIVE_CIRCUITS.md).
 
 ## Where the two bounds meet
 
@@ -123,6 +126,13 @@ lake build SolutionTwoCuts
 printf 'import SolutionTwoCuts\n#print axioms ConvexCover.exists_area_lt_two_cuts' | lake env lean --stdin    # propext, Classical.choice, Quot.sound
 ```
 
+**The Lean proof of a cover of area under 0.107.** The same again. It took 9 minutes with 3 threads on a laptop, once the files of the last one were there:
+
+```bash
+LEAN_NUM_THREADS=3 lake build SolutionFiveCircuits
+printf 'import SolutionFiveCircuits\n#print axioms ConvexCover.exists_area_lt_five_circuits' | lake env lean --stdin    # propext, Classical.choice, Quot.sound
+```
+
 **The checker, for 0.1.** This needs Rust 1.84 or later. It writes and checks a certificate for the bound 0.1, in a few seconds:
 
 ```bash
@@ -145,6 +155,8 @@ The certificate for 0.1023 takes about 16 minutes to write, 2 minutes to check, 
 | [`docs/0008_LEAN_COVER.md`](docs/0008_LEAN_COVER.md) | how that proof goes |
 | [`lean/ChallengeTwoCuts.lean`](lean/ChallengeTwoCuts.lean) | the theorem on a smaller cover that is proved in Lean |
 | [`docs/0010_LEAN_TWO_CUTS.md`](docs/0010_LEAN_TWO_CUTS.md) | how that proof goes |
+| [`lean/ChallengeFiveCircuits.lean`](lean/ChallengeFiveCircuits.lean) | the theorem on the smallest cover that is proved in Lean |
+| [`docs/0012_LEAN_FIVE_CIRCUITS.md`](docs/0012_LEAN_FIVE_CIRCUITS.md) | how that proof goes |
 | [`docs/0004_RESULT.md`](docs/0004_RESULT.md) | the bound 0.1023, what it rests on, and how to check it |
 | [`docs/0001_BOUND_ARGUMENT.md`](docs/0001_BOUND_ARGUMENT.md) | the mathematics |
 | [`docs/0002_CERTIFICATE_AND_CHECKER.md`](docs/0002_CERTIFICATE_AND_CHECKER.md) | what is trusted, and what the checker accepts |

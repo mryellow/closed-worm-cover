@@ -37,3 +37,12 @@ name = "ChallengeTwoCuts"
 
 [[lean_lib]]
 name = "SolutionTwoCuts"
+
+[[lean_lib]]
+name = "FiveCircuits"
+
+[[lean_lib]]
+name = "ChallengeFiveCircuits"
+
+[[lean_lib]]
+name = "SolutionFiveCircuits"

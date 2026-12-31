@@ -1,6 +1,6 @@
 ---
 title: A proof in Lean that a convex cover of area less than 0.107 exists
-status: Canonical
+status: Implemented
 date: 2026-12-31
 ---
 

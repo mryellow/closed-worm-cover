@@ -1,0 +1,6 @@
+{
+  "challenge_module": "ChallengeFiveCircuits",
+  "solution_module": "SolutionFiveCircuits",
+  "theorem_names": ["ConvexCover.exists_area_lt_five_circuits"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

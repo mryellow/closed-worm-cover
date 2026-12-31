@@ -5,3 +5,4 @@
 - **Round 1** (`20261231-004`): 0/1/0. A closed path is defined by the children that hold at its steps, not by their rows: at equality the rows of a ruled-out child do not contradict the path.
 - **Round 2** (`20261231-005`): 0/0/0.
 - **Round 3** (`20261231-006`): 0/0/0, confirming, with the kernel's result on all leaves added to §12. Canonical. No rule cost more than it caught.
+- Implemented by `lean/`. The code review is `20261231-007`: 0/0/0. The closure is `docs/0013`.
