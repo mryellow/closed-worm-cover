@@ -9,18 +9,27 @@ The smallest cover we know of, 0.1065942, is in the sister repo [closed-worm-cri
 
 ![The hexagon of area less than 0.107 with five closed curves in it, and the parallelogram that it is cut from](docs/images/hexagon107.svg)
 
-| Bound | Value | Source |
+The least area is somewhere between the best lower bound and the best upper bound. Each table goes from the weakest bound to the strongest.
+
+**Lower bounds: every convex cover has at least this area.** Higher is better.
+
+| Area | Status | Source |
 |---|---|---|
-| At least | 0.1 | Grechuk and Som-am, 2020, [arXiv:2004.03063](https://arxiv.org/abs/2004.03063) |
-| More than, **proved in Lean** | 0.1004 | this repo, [`lean/`](lean) and [`docs/0006_LEAN_RESULT.md`](docs/0006_LEAN_RESULT.md) |
-| More than, **not yet read by a mathematician** | 0.1023 | this repo, [`docs/0004_RESULT.md`](docs/0004_RESULT.md) |
-| At most | about 0.1102299 | Wichiramala, 2018, [arXiv:1801.08405](https://arxiv.org/abs/1801.08405) |
-| Less than, **proved in Lean** | 0.107 | this repo, a hexagon of the sister repo made larger, [`lean/`](lean) and [`docs/0013_LEAN_FIVE_CIRCUITS_RESULT.md`](docs/0013_LEAN_FIVE_CIRCUITS_RESULT.md) |
-| Less than, **proved in Lean** | 0.1075 | this repo, a hexagon found in the sister repo, [`lean/`](lean) and [`docs/0011_LEAN_TWO_CUTS_RESULT.md`](docs/0011_LEAN_TWO_CUTS_RESULT.md) |
-| Less than, **proved in Lean** | 0.10996 | this repo, a pentagon, [`lean/`](lean) and [`docs/0009_LEAN_COVER_RESULT.md`](docs/0009_LEAN_COVER_RESULT.md) |
-| At most, **not yet read by a mathematician** | 0.107752 | this repo, the same pentagon made smaller, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
-| At most, **not yet read by a mathematician**, checked in floating point | 0.1065942 | the sister repo, a hexagon, [`STRIP.md`](https://github.com/mryellow/closed-worm-criterion/blob/master/STRIP.md) |
-| At most, with no curve flipped, **not yet read by a mathematician** | 0.109077 | this repo, another pentagon, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
+| ≥ 0.1 | Published | Grechuk and Som-am, 2020, [arXiv:2004.03063](https://arxiv.org/abs/2004.03063) |
+| > 0.1004 | **Proved in Lean** | this repo, [`lean/`](lean) and [`docs/0006_LEAN_RESULT.md`](docs/0006_LEAN_RESULT.md) |
+| > 0.1023 | Not yet read by a mathematician | this repo, [`docs/0004_RESULT.md`](docs/0004_RESULT.md) |
+
+**Upper bounds: some convex cover has this area or less.** Lower is better.
+
+| Area | Status | Source |
+|---|---|---|
+| ≤ about 0.1102299 | Published | Wichiramala, 2018, [arXiv:1801.08405](https://arxiv.org/abs/1801.08405) |
+| < 0.10996 | **Proved in Lean** | this repo, a pentagon, [`lean/`](lean) and [`docs/0009_LEAN_COVER_RESULT.md`](docs/0009_LEAN_COVER_RESULT.md) |
+| ≤ 0.109077, with no curve flipped | Not yet read by a mathematician | this repo, another pentagon, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
+| ≤ 0.107752 | Not yet read by a mathematician | this repo, the pentagon of 0.10996 made smaller, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
+| < 0.1075 | **Proved in Lean** | this repo, a hexagon found in the sister repo, [`lean/`](lean) and [`docs/0011_LEAN_TWO_CUTS_RESULT.md`](docs/0011_LEAN_TWO_CUTS_RESULT.md) |
+| < 0.107 | **Proved in Lean** | this repo, a hexagon of the sister repo made larger, [`lean/`](lean) and [`docs/0013_LEAN_FIVE_CIRCUITS_RESULT.md`](docs/0013_LEAN_FIVE_CIRCUITS_RESULT.md) |
+| ≤ 0.1065942 | Not yet read by a mathematician, checked in floating point | the sister repo, a hexagon, [`STRIP.md`](https://github.com/mryellow/closed-worm-criterion/blob/master/STRIP.md) |
 
 **Status.** The arguments, the programs and the Lean proof were written and reviewed with AI tools (Claude and Codex). For 0.1004, 0.107, 0.1075 and 0.10996, Lean checks the whole proof,
 so a reader has only to agree that [`lean/Challenge.lean`](lean/Challenge.lean), [`lean/ChallengeFiveCircuits.lean`](lean/ChallengeFiveCircuits.lean), [`lean/ChallengeTwoCuts.lean`](lean/ChallengeTwoCuts.lean) and [`lean/ChallengeCover.lean`](lean/ChallengeCover.lean), of about 40 lines each, say the right thing. For 0.1023, 0.107752, 0.1065942 and 0.109077, no mathematician has checked
