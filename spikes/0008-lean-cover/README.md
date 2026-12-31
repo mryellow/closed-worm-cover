@@ -81,3 +81,5 @@ python3 -I gen.py 985 300   # another sample: one leaf in 985, from number 300. 
 **Stopping and going on.** `build.sh` can be killed at any moment, and the same command goes on. A file is skipped if neither it, nor what it imports, nor Lean's version has changed since Lean accepted it. At most the
 files being compiled are lost. Only one build runs at a time. Tested by `kill -9` partway: the finished files were kept, and the rest was compiled.
 `faults.sh` keeps nothing. `import Mathlib` as a whole did not finish in 10 minutes on this machine, which is short of memory, so each file imports only what it needs.
+
+The Lean files got the header of Lean's module system, with public imports, on 2026-12-31, because the Palomar registry asks it of every `.lean` file in a repo. Nothing else in them changed. Built again, they have the same axioms, and the planted faults end as in `results/faults.txt`.

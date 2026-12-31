@@ -1,6 +1,6 @@
 #!/bin/bash
 # faults.sh TWO.GZ [LEAF]: planted faults in one real leaf, the one with the least room unless another is named. The kernel has to find each one false, and to accept the leaf as it stands. Needs Const.olean and Leaf.olean.
-cd "$(dirname "$0")" || exit 1; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; cp lean/Const.olean lean/Leaf.olean "$T"; L=$(cd ../../lean && lake env which lean)
+cd "$(dirname "$0")" || exit 1; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; cp lean/Const.olean* lean/Leaf.olean* "$T"; L=$(cd ../../lean && lake env which lean)
 python3 -B - "$1" "${2:-2876}" "$T" <<'P'
 import copy, sys
 sys.path.insert(0, '.'); sys.set_int_max_str_digits(0)

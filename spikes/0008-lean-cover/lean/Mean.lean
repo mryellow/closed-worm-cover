@@ -1,6 +1,9 @@
-import Plane
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+module
+public import Plane
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+
+@[expose] public section
 open Set Finset
 namespace Cover
 

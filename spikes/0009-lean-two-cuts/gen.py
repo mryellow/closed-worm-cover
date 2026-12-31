@@ -13,7 +13,7 @@ def lean(p, R, l):
     return '⟨[%s], %s⟩' % (st, ', '.join(map(str, f)))
 def const():
     d = lambda n, v: 'def %s : Nat := %s\n' % (n, v)
-    return ('/-! The whole numbers of the shape, written by `gen.py` from `whole.py`. A sine is over 2^48, a length over 2^40. -/\nnamespace Cut.Leaf\n' + d('one', SC) + d('cA', A) + d('cB', B) + d('cC', C) + d('rW', W1*SC) + d('rH', W2*SC)
+    return ('module\n\n@[expose] public section\n/-! The whole numbers of the shape, written by `gen.py` from `whole.py`. A sine is over 2^48, a length over 2^40. -/\nnamespace Cut.Leaf\n' + d('one', SC) + d('cA', A) + d('cB', B) + d('cC', C) + d('rW', W1*SC) + d('rH', W2*SC)
             + d('rV', (CHI - CLO)*SC) + d('T1', T1) + d('T2', T2) + d('s16', S[16]) + d('s32', S[32]) + d('bigP', P) + d('bigM', M) + '/-- The sines of 0 to 32 steps, 48 bits each. -/\n' + d('tab', pack(S[:33], 48))
             + d('full', 'Nat.pow 2 221184') + '/-- `P` at each place, and 2^95 at each angle. -/\n' + d('places', 'Nat.mul bigP (Nat.div (Nat.sub full 1) (Nat.sub (Nat.pow 2 1536) 1))')
             + d('tops', 'Nat.mul (Nat.pow 2 95) (Nat.div (Nat.sub full 1) (Nat.sub (Nat.pow 2 96) 1))') + 'end Cut.Leaf\n')

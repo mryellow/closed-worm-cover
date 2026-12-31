@@ -1,4 +1,7 @@
-import SmallCover.Length
+module
+public import SmallCover.Length
+
+@[expose] public section
 /-! What a leaf uses of the support function h of a closed curve of length 1: convexity in the angle, and 0 ≤ h ≤ 1/2 when the curve passes through 0. -/
 open Set SmallCover
 namespace Cut

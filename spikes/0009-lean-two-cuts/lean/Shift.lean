@@ -1,4 +1,7 @@
-import Support
+module
+public import Support
+
+@[expose] public section
 /-! When a set can be shifted into the hexagon: three strips, of which the third normal is a combination of the other two. -/
 open Set SmallCover
 namespace Cut

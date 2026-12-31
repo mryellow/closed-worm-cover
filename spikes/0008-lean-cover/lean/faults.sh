@@ -1,7 +1,7 @@
 #!/bin/bash
 # Planted faults in one real leaf. The kernel must find each one false, and accept the leaf as it stands. `zero` hides a wrong order behind a vector of length 0:
 # `zero-let-through` shows that a check without the rule on weights would accept it. Needs Leaf.olean and Data.lean.
-cd "$(dirname "$0")" || exit 1; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; cp Leaf.olean "$T"; L=$(cd ../../../lean && lake env which lean)
+cd "$(dirname "$0")" || exit 1; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; cp Leaf.olean* "$T"; L=$(cd ../../../lean && lake env which lean)
 python3 -I - "$T" <<'P'
 import re, sys
 T = sys.argv[1]; leaf = open('Data.lean').read().split('[\n', 1)[1].split('\n')[30].rstrip(',]')+'⟩'*0; m = re.fullmatch(r'⟨\[(.*)\], \[(.*)\], (\d+), (\d+), (\d+)⟩', leaf)

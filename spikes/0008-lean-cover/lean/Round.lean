@@ -1,5 +1,8 @@
-import Plane
-import Mathlib.Topology.EMetricSpace.BoundedVariation
+module
+public import Plane
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+
+@[expose] public section
 open Set Finset
 namespace Cover
 

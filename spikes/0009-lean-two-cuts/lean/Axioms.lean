@@ -1,6 +1,7 @@
-import Shift
-import Turn
-import Sines
+module
+public import Shift
+public import Turn
+public import Sines
 #print axioms Cut.supp_conv
 #print axioms Cut.supp_half
 #print axioms Cut.shift_exists

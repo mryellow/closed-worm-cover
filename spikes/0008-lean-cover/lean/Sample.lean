@@ -1,4 +1,7 @@
-import Data
+module
+public import Data
+
+@[expose] public section
 open Cover.Leaf
 set_option profiler true
 set_option maxRecDepth 100000

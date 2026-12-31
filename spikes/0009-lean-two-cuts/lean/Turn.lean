@@ -1,6 +1,9 @@
-import SmallCover.Length
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+public import SmallCover.Length
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 /-! In place of Cauchy's formula: at some turn, the sum of h over 144 places at equal angles is hardly over 72/π. -/
 open Set Finset SmallCover
 namespace Cut

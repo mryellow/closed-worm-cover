@@ -42,6 +42,6 @@ def read(b, path):
     go(path); assert i == len(b); return parts
 for k, p in read(open(D + 'top', 'rb').read(), []): assert not read(open(D + 'part-%d' % k, 'rb').read(), p)
 assert count == 59092 and len(out) == len(range(first, count, every))
-open('Data.lean', 'w').write('import Leaf\nopen Cover.Leaf\nset_option maxRecDepth 100000\ndef sample : List Leaf := [\n%s]\n' % ',\n'.join(out))
-open('Sample.lean', 'w').write('import Data\nopen Cover.Leaf\nset_option profiler true\nset_option maxRecDepth 100000\ntheorem ok : checkAll %d sample = true := by decide +kernel\n#print axioms ok\n' % len(out))
+open('Data.lean', 'w').write('module\npublic import Leaf\n\n@[expose] public section\nopen Cover.Leaf\nset_option maxRecDepth 100000\ndef sample : List Leaf := [\n%s]\n' % ',\n'.join(out))
+open('Sample.lean', 'w').write('module\npublic import Data\n\n@[expose] public section\nopen Cover.Leaf\nset_option profiler true\nset_option maxRecDepth 100000\ntheorem ok : checkAll %d sample = true := by decide +kernel\n#print axioms ok\n' % len(out))
 print(len(out), 'leaves of', count, 'written,', sum(map(len, out)), 'bytes')

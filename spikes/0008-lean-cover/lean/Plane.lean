@@ -1,8 +1,11 @@
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FunProp
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Topology.Order.Real
+module
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Topology.Order.Real
+
+@[expose] public section
 /-! S1: a closed curve is at least as long as a balanced set of directions forces it to be (Lemma 2 of `spikes/0005-cover-loop/ARGUMENT.md`),
 without mixed area. -/
 open Set Finset

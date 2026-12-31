@@ -1,6 +1,9 @@
-import Leaf
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+public import Leaf
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 /-! Each sine of the check is right to within 1/2^48. -/
 open Finset
 namespace Cut

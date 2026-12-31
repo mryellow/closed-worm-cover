@@ -1,3 +1,6 @@
+module
+
+@[expose] public section
 /-! S3: the check of a leaf of the tree, in whole numbers, for the kernel to evaluate. It has no import.
 
 A step of a path is a turn, a relation and a weight. It gives three vectors, whose sum is 0. The leaf names an order of all the vectors. The check: the order names each once, it goes

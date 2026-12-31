@@ -1,4 +1,7 @@
-import Const
+module
+public import Const
+
+@[expose] public section
 /-! The check of a leaf in whole numbers, for the kernel. The same steps as `check` in `whole.py`.
 A sum of terms, a number times h at the angle y (in steps of 180/1152 degrees, mod 2304), stands in one number: 96 bits for each angle. Terms with a plus and with a minus sign are kept apart. -/
 namespace Cut.Leaf

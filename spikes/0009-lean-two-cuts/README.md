@@ -85,3 +85,5 @@ python3 -B gen.py TWO.GZ 38 7 3 2876             # S2: writes the sample, in 3 f
 ```
 
 `two.gz` had the SHA-256 7aa2e599300ce75344d2fca2ba1a915673e34f1a81fd556e046d257f2265c8c4.
+
+The Lean files got the header of Lean's module system, with public imports, on 2026-12-31, because the Palomar registry asks it of every `.lean` file in a repo. Nothing else in them changed. Built again, they have the same axioms, and the planted faults end as in `results/faults.txt`.

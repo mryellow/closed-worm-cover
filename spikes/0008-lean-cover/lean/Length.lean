@@ -1,6 +1,9 @@
-import Round
-import Walk
-import Mean
+module
+public import Round
+public import Walk
+public import Mean
+
+@[expose] public section
 open Set Finset
 namespace Cover
 

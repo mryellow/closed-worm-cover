@@ -1,3 +1,6 @@
+module
+
+@[expose] public section
 /-! The whole numbers of the shape, written by `gen.py` from `whole.py`. A sine is over 2^48, a length over 2^40. -/
 namespace Cut.Leaf
 def one : Nat := 281474976710656

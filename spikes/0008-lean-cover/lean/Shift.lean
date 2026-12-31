@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Convex.Radon
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
-import Plane
+module
+public import Mathlib.Analysis.Convex.Radon
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
+public import Plane
+
+@[expose] public section
 /-! S2: when a turned curve can be shifted into the pentagon (Lemma 1 of `spikes/0005-cover-loop/ARGUMENT.md`), by Helly's theorem. -/
 open Set Finset
 namespace Cover

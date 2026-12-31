@@ -1,4 +1,7 @@
-import Leaf
+module
+public import Leaf
+
+@[expose] public section
 open Cover.Leaf
 set_option maxRecDepth 100000
 def sample : List Leaf := [
