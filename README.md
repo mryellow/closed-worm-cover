@@ -5,7 +5,7 @@ A lower bound for convex covers of closed unit curves, a variant of Moser's worm
 **What is the least area of a convex shape that can cover every closed curve of length 1**, if the curves may be moved, turned and flipped?
 The exact answer is not known. The best published lower bound found is 0.1. This repo holds two better ones: 0.1004, proved in Lean, and 0.1023, by an
 argument on paper and a computer check of 61 million cases. It also holds four covers smaller than the best published one found. The smallest of them, of area under 0.1075, is proved in Lean.
-The smallest cover we know of, 0.106901, is in the sister repo [closed-worm-criterion](https://github.com/mryellow/closed-worm-criterion). It is not proved in Lean.
+The smallest cover we know of, 0.1065942, is in the sister repo [closed-worm-criterion](https://github.com/mryellow/closed-worm-criterion). It is not proved in Lean.
 
 ![The hexagon of area less than 0.1075 with five closed curves in it, and the parallelogram that it is cut from](docs/images/hexagon.svg)
 
@@ -18,11 +18,11 @@ The smallest cover we know of, 0.106901, is in the sister repo [closed-worm-crit
 | Less than, **proved in Lean** | 0.1075 | this repo, a hexagon found in the sister repo, [`lean/`](lean) and [`docs/0011_LEAN_TWO_CUTS_RESULT.md`](docs/0011_LEAN_TWO_CUTS_RESULT.md) |
 | Less than, **proved in Lean** | 0.10996 | this repo, a pentagon, [`lean/`](lean) and [`docs/0009_LEAN_COVER_RESULT.md`](docs/0009_LEAN_COVER_RESULT.md) |
 | At most, **not yet read by a mathematician** | 0.107752 | this repo, the same pentagon made smaller, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
-| At most, **not yet read by a mathematician**, checked in floating point | 0.106901 | the sister repo, a hexagon, [`SECOND_DIP.md`](https://github.com/mryellow/closed-worm-criterion/blob/master/SECOND_DIP.md) |
+| At most, **not yet read by a mathematician**, checked in floating point | 0.1065942 | the sister repo, a hexagon, [`STRIP.md`](https://github.com/mryellow/closed-worm-criterion/blob/master/STRIP.md) |
 | At most, with no curve flipped, **not yet read by a mathematician** | 0.109077 | this repo, another pentagon, [`spikes/0005-cover-loop`](spikes/0005-cover-loop/README.md) |
 
 **Status.** The arguments, the programs and the Lean proof were written and reviewed with AI tools (Claude and Codex). For 0.1004, 0.1075 and 0.10996, Lean checks the whole proof,
-so a reader has only to agree that [`lean/Challenge.lean`](lean/Challenge.lean), [`lean/ChallengeTwoCuts.lean`](lean/ChallengeTwoCuts.lean) and [`lean/ChallengeCover.lean`](lean/ChallengeCover.lean), of about 40 lines each, say the right thing. For 0.1023, 0.107752, 0.106901 and 0.109077, no mathematician has checked
+so a reader has only to agree that [`lean/Challenge.lean`](lean/Challenge.lean), [`lean/ChallengeTwoCuts.lean`](lean/ChallengeTwoCuts.lean) and [`lean/ChallengeCover.lean`](lean/ChallengeCover.lean), of about 40 lines each, say the right thing. For 0.1023, 0.107752, 0.1065942 and 0.109077, no mathematician has checked
 the arguments yet, so do not cite those bounds as established. Corrections are welcome.
 
 ## How it works

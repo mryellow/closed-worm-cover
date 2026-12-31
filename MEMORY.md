@@ -35,5 +35,7 @@ Numbered gaps. Numbers are never reused; a closed item stays, marked closed, wit
 14. **Closed** 2026-12-31: `lean/formalization.yaml` covers the lower bound and the cover of area less than 0.1075, and the registry's workflow runs once for each. One comparator configuration is one submission, so they are two submissions with the same metadata.
    The cover of area less than 0.10996 is named there as a weaker result and has no run of its own. The registry's own code accepts the metadata. The workflow has not run on GitHub since (item 10).
 15. **Closed** 2026-12-31: a cover of area less than 0.1075 is proved in Lean (`docs/0011_LEAN_TWO_CUTS_RESULT.md`), from the 6,750 leaves of `TWO.md` in the sister repo `closed-worm-criterion`.
-16. **Open.** The smallest cover known here, 0.106901, is in the sister repo (`SECOND_DIP.md`). Its checker uses floating point with a margin of 1e-6, and no mathematician has read it.
-   In Lean, 0.107046 of the same repo comes first: it has about 11 times as many leaves as the 0.1075 proved here, by the same kind of argument, but its file was not kept.
+16. **Open.** The smallest cover known here, 0.1065942, is in the sister repo (`STRIP.md`, commit `1d8a6e1`). It replaces 0.106901 (`SECOND_DIP.md`). Its checker uses floating point with a margin of 1e-6, and no mathematician has read it.
+   It is one proof for any convex polygon with two parallel sides, with few steps by hand, but it has 231,476 leaves and 1,835,596 cells. `spikes/0010-lean-strip` found that its idea of following a dip does not help in Lean.
+   **What does work there:** the proof of `docs/0010` with cuts that are not parallel. Area 0.1072 has 13,445 leaves, all accepted by Lean's kernel, and 0.1070 has 28,864. The theorem is not proved: the design doc is next, for 0.1070, by the owner's choice of 2026-12-31. The trees are in the spike's `certificates/`, on this machine only.
+   The tree for 0.107046 of the same repo is not needed any more.

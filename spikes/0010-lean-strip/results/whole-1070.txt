@@ -1,0 +1,2 @@
+ACCEPTED: 14432 leaves, 0 refused, least room 7.55e-06, greatest weight 2^40.0, at most 28 deep
+ACCEPTED: 14432 leaves, 0 refused, least room 6.94e-06, greatest weight 2^37.3, at most 28 deep

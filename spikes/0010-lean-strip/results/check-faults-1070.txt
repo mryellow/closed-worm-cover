@@ -1,0 +1,7 @@
+drop: refused, AssertionError leaf 14432 has no room: -2.138e-01
+less: refused, AssertionError leaf 14432 has no room: -5.019e-02
+more: refused, AssertionError leaf 14432 has no room: -4.716e+00
+shift: refused, AssertionError leaf 14432 has no room: -1.382e+02
+kind: refused, AssertionError 
+branch: refused, AssertionError leaf 14622 has no room: -2.747e+01
+child: refused, IndexError list index out of range

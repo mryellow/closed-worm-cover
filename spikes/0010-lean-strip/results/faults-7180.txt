@@ -1,0 +1,7 @@
+== Faults: exit 0, 0.675 s, of the processor 0.705 s
+leaf 7180: 16 faults in the leaf and one in the count found false; accepted as it stands: True
+row-less, row-more, row-none, end-more, end-of-a-later-circuit, ghost-step, place-less, place-more, place-huge, convexity, neighbour, far-neighbour, width, angle, kind, mirror
+sine: found false
+sum: found false
+limit: found false
+side: found false

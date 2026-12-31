@@ -1,0 +1,1 @@
+ACCEPTED: area 0.1070000, 5 circuits, 28864 leaves, 6105 branches, at most 28 deep, least room 1.09e-05

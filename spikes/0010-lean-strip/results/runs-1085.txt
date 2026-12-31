@@ -1,0 +1,5 @@
+area 0.1085000, A 0.3211428, 5 circuits
+n 2: done, 1540 leaves, 51 s
+n 8: NOT DONE, 1534 leaves, 60 s, 21 open
+n 16: done, 1024 leaves, 44 s
+2 of 3 trees done, 2564 leaves

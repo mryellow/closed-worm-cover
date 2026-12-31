@@ -1,0 +1,10 @@
+298 leaves of 28864 in 3 files, 1735 bytes a leaf
+'_private.Data0.0.Strip.ok0' depends on axioms: [propext]
+3.287 s, of the processor 2.897 s
+exit 0
+'_private.Data1.0.Strip.ok1' depends on axioms: [propext]
+3.735 s, of the processor 3.074 s
+exit 0
+'_private.Data2.0.Strip.ok2' depends on axioms: [propext]
+3.882 s, of the processor 3.246 s
+exit 0
