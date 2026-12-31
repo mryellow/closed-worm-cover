@@ -14,6 +14,8 @@ Lean 4.36.0-rc2 accepts the proof with no `sorry`. It depends on `propext`, `Cla
 
 The set is a hexagon: a parallelogram with an angle of 85° and two opposite corners cut by parallel lines. The hexagon and the tree of cases are from `TWO.md` of the sister repository [closed-worm-criterion](https://github.com/mryellow/closed-worm-criterion). Here they are proved.
 
+![The hexagon with five closed curves in it, and the parallelogram that it is cut from](images/hexagon.svg)
+
 **What it rests on.** Lean's kernel, those three axioms, and that `lean/ChallengeTwoCuts.lean` (37 lines) says what is meant. `TWO.md`, the certificate, the program that writes the certificate's files, and the authors are not trusted.
 
 **What it does not say.** It is not the least area. It says nothing of covers with no reflections. The cover of area 0.106901 of the sister repository is not proved in Lean.
@@ -50,7 +52,11 @@ To compare the proof with the statement, and replay it apart from the build: `la
   weights of the places left out or turned, heavier widths, and a step or a branch that is left out or changed. The kernel refuses each and proves that its check is false. It accepts both parts and the sine as they stand.
 - **The statement.** Its definitions are word for word those of `lean/ChallengeCover.lean`.
 - **The comparator.** `lake comparator` builds both in a sandbox, finds the statement and the axioms in order, and replays the proof in Lean's kernel: "Your solution is okay!" It took 13 minutes on the same laptop.
+- **A second kernel.** `con-ron` of Lean 4.37.0-rc2, the version that the registry pins, run by itself on an export of the proof, accepts all 47,800 declarations, those of Mathlib that are used included. It took 2 hours 1 minute with four threads, at the lowest priority on a laptop
+  that was busy with other work, against 5 minutes for the proof of 0.1004. A copy of the export with the area 0.1075 changed to 0.1000 is rejected, at the theorem on the area of the hexagon. It was not run through the comparator.
+- **Time in the registry.** At its commit `e6254ae` the registry stops the first run of `con-ron` after an hour, and then runs it once more for up to half of the time that is left. On its ordinary machines that is about two hours, by default with two threads. How long the proof takes there is not known. If both runs
+  are too short, the proof is not rejected, but the check stops with no verdict.
 - **The review of the code.** Three rounds, `20261231-001` to `20261231-003`: 0/0/2, 0/0/1, 0/0/0. All three findings were fixed: two sides of the outer hexagon had less margin than §9 says, a comment gave F2 with no limit, and a row number past the last of its child counted as the last. None of them let a false theorem
   through.
 - **Deviations.** `docs/0010` §9 bounds the hexagon by four closed triangles. In Lean each of these lies in an open one that is larger by 1/100000, as in `docs/0009`, which the bound has room for.
-- **Not done.** No second kernel was run. The registry's check was not run for this theorem. No mathematician has read the statement.
+- **Not done.** The registry's check was not run for this theorem. No mathematician has read the statement.

@@ -7,6 +7,8 @@ The exact answer is not known. The best published lower bound found is 0.1. This
 argument on paper and a computer check of 61 million cases. It also holds four covers smaller than the best published one found. The smallest of them, of area under 0.1075, is proved in Lean.
 The smallest cover we know of, 0.106901, is in the sister repo [closed-worm-criterion](https://github.com/mryellow/closed-worm-criterion). It is not proved in Lean.
 
+![The hexagon of area less than 0.1075 with five closed curves in it, and the parallelogram that it is cut from](docs/images/hexagon.svg)
+
 | Bound | Value | Source |
 |---|---|---|
 | At least | 0.1 | Grechuk and Som-am, 2020, [arXiv:2004.03063](https://arxiv.org/abs/2004.03063) |
@@ -34,14 +36,15 @@ searches with sharper bounds.
 The search is not trusted. It writes a certificate, and a separate program in whole numbers checks it.
 
 The Lean proof of 0.1004 uses the curves of the 2020 result. There the certificate is part of the proof, and Lean's kernel checks it.
+A second, separate kernel, `con-ron`, also accepts the proofs of 0.1004 and 0.1075.
 
 For the two pentagons the aim is the reverse: to show that every closed curve of length 1 fits. A tree of cases does this with no list of curves, and a separate program in whole numbers checks each tree.
 The argument is in [`spikes/0005-cover-loop/ARGUMENT.md`](spikes/0005-cover-loop/ARGUMENT.md). The trees are too large for git, and the commands that write them are in the spike.
 For 0.10996 the tree is small enough to be part of a Lean proof.
 
-The hexagon of area less than 0.1075 has a tree of only 6,750 cases, against 59,092. Each case adds up facts about the width of a curve in 144 directions, and shows that a curve which does not fit is longer than 1. The argument is in [`docs/0010_LEAN_TWO_CUTS.md`](docs/0010_LEAN_TWO_CUTS.md).
-
 ![The pentagon of area less than 0.10996 with five closed curves in it, and the smaller pentagon of area 0.107752](docs/images/pentagon.svg)
+
+The hexagon of area less than 0.1075, in the picture at the top, has a tree of only 6,750 cases, against 59,092. Each case adds up facts about the width of a curve in 144 directions, and shows that a curve which does not fit is longer than 1. The argument is in [`docs/0010_LEAN_TWO_CUTS.md`](docs/0010_LEAN_TWO_CUTS.md).
 
 ## Where the two bounds meet
 
@@ -52,6 +55,8 @@ For all convex shapes the least area is not known. For a few narrow families of 
 | Triangles | the circle | 3√3/(4π²) ≈ 0.13162 | Eggleston, 1957 |
 | Rectangles | the circle and the segment | ≈ 0.12274, sides 1/π and √(1/4 − 1/π²) | Schaer and Wetzel, 1972 |
 | Rectangles with one corner cut at 45° | the circle and the segment | ≈ 0.109855 | this repo, [`docs/0007_CORNER_CUT_AT_45.md`](docs/0007_CORNER_CUT_AT_45.md), **not yet read by a mathematician** |
+
+![The least triangle, the least rectangle and the least rectangle with one corner cut at 45°, each with the curves that decide its area](docs/images/families.svg)
 
 The first two are as cited by Grechuk and Som-am, 2019, [arXiv:1905.00333](https://arxiv.org/abs/1905.00333); the originals were not read. The proof of the third is by hand, with no search and no list of cases.
 
