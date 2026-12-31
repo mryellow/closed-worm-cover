@@ -2,11 +2,11 @@
 version: "v0.4"
 
 project:
-  name: "Every convex cover of the closed curves of length 1 has area more than 0.1004, and one has area less than 0.1075"
+  name: "Every convex cover of the closed curves of length 1 has area more than 0.1004, and one has area less than 0.107"
   description: >-
-    Two bounds for a closed-curve form of Leo Moser's worm problem. A convex cover is a convex set in the plane that contains a congruent
+    Bounds for a closed-curve form of Leo Moser's worm problem. A convex cover is a convex set in the plane that contains a congruent
     copy (reflections allowed) of every closed curve of length 1. The first theorem says that every convex cover has Lebesgue measure more than 0.1004.
-    The second says that some convex cover has Lebesgue measure less than 0.1075. The least possible area is not known. The published lower bound
+    The second says that some convex cover has Lebesgue measure less than 0.1075, and the third, which is stronger, that one has Lebesgue measure less than 0.107. The least possible area is not known. The published lower bound
     is 0.1 (Grechuk and Som-am, arXiv:2004.03063), and the best published cover has area less than 0.11023 (Wichiramala, arXiv:1801.08405).
     The lower bound uses the curves of the 2020 paper: a circle, a segment of length 1/2 traversed
     twice, and one rectangle of perimeter 1. A cover contains the convex hull of its copies of these three. Five numbers describe their relative
@@ -16,6 +16,7 @@ project:
     The cover of the second theorem is a hexagon: a parallelogram with an angle of 85 degrees and two opposite corners cut by parallel lines. If a curve has no copy in it, then at each turn
     the support function of the curve satisfies one of six conditions. A tree of 6,750 cases follows these conditions. In each case a sum of linear
     inequalities on the support function shows that the curve is longer than 1. Lean's kernel checks the sums with whole-number arithmetic, with a proved bound on the error of each sine.
+    The cover of the third theorem is another hexagon: a parallelogram with an angle of 87.5 degrees and two opposite corners cut by lines that are not parallel. The argument is the same, with six conditions of its own and a tree of 23,858 cases.
   authors:
     - "Mr-Yellow"
   license: "MIT"
@@ -41,8 +42,15 @@ sources:
     relationship: other
     note: >-
       The hexagon, the tree of cases and the idea of its proof were found with AI tools in another repository of the same maintainer (closed-worm-criterion, TWO.md), which is not published elsewhere and which no mathematician
-      has read. Nothing here relies on it: the proof is complete in this repository. Smaller covers are claimed there. One of them, made larger to an area less than 0.107, is proved in Lean in this repository too (ConvexCover.exists_area_lt_five_circuits), and is not a main result here. The others are not proved in Lean and are not claimed here. No published cover smaller than that of the 2018 paper below
+      has read. Nothing here relies on it: the proof is complete in this repository. Smaller covers are claimed there. One of them, made larger, is the cover of area less than 0.107 below. The others are not proved in Lean and are not claimed here. No published cover smaller than that of the 2018 paper below
       was found in searches of the web, arXiv and OpenAlex on 2026-12-31. Its author has not been asked.
+  - title: >-
+      A convex cover of the closed curves of length 1 with area less than 0.107, first proved in this formalization
+    type: original-proof
+    relationship: other
+    note: >-
+      The hexagon is one of area 0.1065942 from the same other repository (closed-worm-criterion, STRIP.md), made larger. It was found with AI tools, and no mathematician has read it. The proof given there is not used. The proof here is that of the cover
+      of area less than 0.1075, with cuts that are not parallel and a tree of cases found in this repository. It is complete in this repository. The searches for a smaller published cover are those of the entry above.
   - title: "A convex cover for closed unit curves has area at least 0.1"
     authors:
       - "Bogdan Grechuk"
@@ -84,10 +92,10 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized: both results in full, from the definition of a closed curve of length 1 (continuous, closed, variation 1). For the lower bound this includes the lengths of the three curves, the reduction by isometries, the area of a polygon
-    that winds once, the bound over a box, and the check of the certificate. For the cover it includes when a turned curve can be shifted into the hexagon, the facts about the support function, the six conditions, the error of each sine,
+    Formalized: the three results in full, from the definition of a closed curve of length 1 (continuous, closed, variation 1). For the lower bound this includes the lengths of the three curves, the reduction by isometries, the area of a polygon
+    that winds once, the bound over a box, and the check of the certificate. For each of the two covers it includes when a turned curve can be shifted into the hexagon, the facts about the support function, the six conditions, the error of each sine,
     the check of the certificate, and the area of the hexagon. Each result has its own Challenge, Solution and Comparator configuration. The repository also proves a weaker upper bound, 0.10996, by another
-    argument, and a stronger one, 0.107, by the same argument with cuts that are not parallel (ConvexCover.exists_area_lt_five_circuits, with lean/comparator-five-circuits.json). The stronger one is not among the main results below. Not formalized: the bound 0.1023 that the same repository argues for on paper with
+    argument. Not formalized: the bound 0.1023 that the same repository argues for on paper with
     a separate program, the cover of area 0.1065942 that the sister repository closed-worm-criterion claims, covers with no reflections, and covers that are not convex.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -104,6 +112,12 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "lean/comparator-two-cuts.json"
+      literature_dependencies: []
+    - declaration: "ConvexCover.exists_area_lt_five_circuits"
+      file: "lean/SolutionFiveCircuits.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator-five-circuits.json"
       literature_dependencies: []
     - declaration: "ConvexCover.exists_area_lt"
       file: "lean/SolutionCover.lean"
@@ -131,7 +145,7 @@ review:
   reviewers:
     - "OpenAI Codex (gpt-6-sol)"
   notes: >-
-    Codex reviewed the design of each proof in two rounds with no findings, and then the Lean code. The code of the cover of area less than 0.1075 took three rounds: three minor findings, all fixed, and none in the last round. The records are in
+    Codex reviewed the design of each proof until two rounds in a row had no findings, and then the Lean code. The design for the cover of area less than 0.107 took three rounds: one finding of medium severity in the first, fixed, and none after it. Its code took one round, with no findings. The code of the cover of area less than 0.1075 took three rounds: three minor findings, all fixed, and none in the last round. The records are in
     docs/reviews in the repository. No mathematician has reviewed the statements or the proofs.
 
 alignment:
@@ -151,3 +165,9 @@ alignment:
       note: >-
         The definitions are those of the lower bound, word for word. Copies may be reflected, which makes more sets covers and this theorem weaker than one without reflections. The statement says that a cover exists and does not name the
         hexagon. The proof names it.
+    - source: "Compare the theorem of arXiv:1801.08405, with 0.107 in place of 0.11023"
+      lean: "ConvexCover.exists_area_lt_five_circuits"
+      module: "ChallengeFiveCircuits"
+      status: "proved"
+      note: >-
+        The definitions and the form of the statement are those of ConvexCover.exists_area_lt_two_cuts, word for word, with 0.107 in place of 0.1075, so this theorem implies that one. What is said there of reflections and of the hexagon holds here too.

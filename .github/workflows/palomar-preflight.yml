@@ -25,6 +25,7 @@ jobs:
         include:
           - {request_id: preflight001, comparator: comparator.json}
           - {request_id: preflight002, comparator: comparator-two-cuts.json}
+          - {request_id: preflight003, comparator: comparator-five-circuits.json}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}
