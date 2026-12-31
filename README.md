@@ -75,6 +75,8 @@ When the slopes cancel, halving a box makes the loss about four times smaller. W
 
 The first and last rows are certificates that the separate checker accepts. The middle row is from a trial in floating point, [`spikes/0001-sharper-bounds`](spikes/0001-sharper-bounds/README.md). The savings are what make room for more curves, and the extra curves are what raise the bound: the 2020 curves alone cannot go much beyond 0.1004.
 
+**An animation** shows these steps in 3D, on a slice where only the square moves: there the search needs 41 boxes, and fixed slopes need 871. GitHub does not run it, so download the repo and open [`docs/animation/index.html`](docs/animation/index.html) in a browser. It loads ThreeJS from the web. Its boxes come from the search program itself, and `cargo run --release --manifest-path docs/animation/trace/Cargo.toml` writes them again.
+
 The proof that the floor is valid is in [`docs/0001_BOUND_ARGUMENT.md`](docs/0001_BOUND_ARGUMENT.md), sections 4 to 7. No mathematician has read it yet.
 
 ## Where the two bounds meet

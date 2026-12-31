@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The sharper search</title>
+<meta name="claude:search" content="A 3D animation in eight steps of a computer search that proves a lower bound on area, a branch and bound explainer. The area of a shape around five curves is a landscape, and boxes tile the ground under it until each has a floor above a target. Play, pause, scrub, pick a step, or drag to turn the view. Pale landscape and yellow blocks on a deep petrol ground.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;650&display=swap');
+:root{color-scheme:dark;--bg:#0f343b;--deep:#0a272d;--ink:#f0f6f3;--soft:#b4cdcb;--sand:#f3d98b;--coral:#ff7a59;--line:#2f5b61}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Helvetica,Arial,sans-serif;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+#stage{position:relative;overflow:hidden;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+header{position:absolute;left:clamp(16px,3vw,40px);top:clamp(12px,2.4vw,28px);max-width:54%;pointer-events:none}
+h1{margin:0;font-size:clamp(24px,3.4vw,42px);line-height:1.05;font-weight:650}
+#read{margin:10px 0 0;font-size:clamp(15px,1.6vw,19px);line-height:1.35;font-variant-numeric:tabular-nums}
+header{text-shadow:0 0 8px var(--bg),0 0 3px var(--bg)}#read b{font-weight:650;color:var(--sand)}#read b.bad{color:var(--coral)}
+#inset{position:absolute;right:clamp(8px,2vw,28px);top:clamp(8px,2vw,24px);width:clamp(128px,25vw,300px);margin:0;background:#fbf8ee;color:#1f2933;border-radius:6px;padding:6px 8px;pointer-events:none}
+#inset svg{display:block;width:100%}
+#inset figcaption{font-size:13px;line-height:1.3;text-align:center}
+.tag{position:absolute;left:0;top:0;font-size:14px;line-height:1.2;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px var(--bg),0 0 4px var(--bg);will-change:transform}
+#panel{background:var(--deep);padding:14px clamp(16px,3vw,40px) max(14px,env(safe-area-inset-bottom));display:grid;gap:10px}
+#say{min-height:6.2em}
+#say h2{margin:0 0 2px;font-size:20px;line-height:1.2;font-weight:650}
+#say p{margin:0;max-width:88ch}
+#say [hidden]{display:none}
+#bar{display:flex;gap:12px;align-items:center}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+#play{background:var(--sand);color:#2a2205;border-color:var(--sand);font-weight:650;width:92px;flex:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{flex:1;height:44px;margin:0;accent-color:var(--sand);cursor:pointer}
+#steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+#steps button{flex:1 0 auto;font-size:14px;padding:0 10px;color:var(--soft)}
+#steps button[aria-current=step]{background:#1d4a51;color:var(--ink);border-color:var(--soft)}
+details{font-size:14px;color:var(--soft)}summary{cursor:pointer;min-height:28px}
+details p{margin:4px 0 0;max-width:100ch}a{color:var(--sand)}
+#fail{position:absolute;inset:auto 16px 40%;text-align:center}
+@media(max-width:620px){#say{min-height:9.4em}#say p{font-size:15px;line-height:1.42}.tag{font-size:13px}#panel{gap:6px}#steps button{min-height:44px}}
+@media(max-height:620px){#say{min-height:0}details{display:none}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="3D view. Drag to turn it.">
+  <header><h1>The sharper search</h1><p id="read">Loading the 3D view…</p></header>
+  <figure id="inset"><svg id="fig" viewBox="-0.275 -0.225 0.63 0.47" role="img" aria-label="The five curves and the shape around them"></svg><figcaption id="cap"></figcaption></figure>
+</main>
+<section id="panel" aria-label="Explanation and controls">
+  <div id="say">
+    <div><h2>Every placement has an area</h2><p>Five curves, each of length 1, and the smallest convex shape around them. Here only the square moves: it slides up and down, and it turns. Each point of the ground is one placement, and the height above it is the area of the shape.</p></div>
+    <div hidden><h2>Is the whole landscape above 0.1023?</h2><p>The flat sheet is the target. The lowest point found is just under 0.1024. Looking at points can never settle it, because there is always ground between them. So the search splits the ground into boxes, and finds a floor for each: an area that the shape cannot go below anywhere in that box.</p></div>
+    <div hidden><h2>The older way: fixed slopes</h2><p>Take the area at the centre of a box, and let it fall away at the steepest slope there is anywhere. That tent is a safe floor. If it dips through the target it is red, and the box is cut in half. In the valley the real landscape is much flatter than the tent, so the boxes become tiny.</p></div>
+    <div hidden><h2>Follow one polygon</h2><p>Now zoom in on one box in the valley. Take the corners of the shape at one placement, and keep those same corners as the square moves. That polygon always stays inside the shape, so its area, the yellow sheet (red where it is under the target), is never above the landscape. And it is smooth, with no creases.</p></div>
+    <div hidden><h2>Use its real slopes</h2><p>A smooth sheet has a slope that can be worked out at the centre of the box. With a small allowance for how much it bends, that gives a flat, tilted floor under the sheet. It is a much better fit than a tent. But one end still dips through the target.</p></div>
+    <div hidden><h2>Average two polygons</h2><p>A second polygon, from another placement, tilts the other way. It fails too, at its other end. But the shape is at least as large as each of them, so it is at least as large as any weighted average. Mix them in the right parts, and the tilts cancel. The floor is level, and above the target.</p></div>
+    <div hidden><h2>The same ground, with the sharper floor</h2><p>Each box now gets the best floor that polygons, real slopes and averages can give. Large boxes pass at once, even close to the valley. A box that passes turns yellow and is never looked at again.</p></div>
+    <div hidden><h2>41 boxes in place of 871</h2><p>That is with 2 numbers free. The real search has up to 11, and there the saving is far larger. For the curves of the 2020 paper it takes 5,101 boxes, where that paper reports 527,754,566. That leaves room for more curves, and with all five the search finished at 0.1023, after 60,977,603 boxes.</p></div>
+  </div>
+  <div id="bar"><button id="play">Play</button><input type="range" id="time" min="0" max="1000" value="0" aria-label="Place in the animation"></div>
+  <nav id="steps" aria-label="Steps"></nav>
+  <details><summary>What is real here, and what is not</summary><p>The boxes, floors and weights come from the project's own search program, run on this slice: nine of the 11 numbers are held at the tightest arrangement found. The fixed slopes are the steepest measured on this slice alone, which is kinder to the older way than one set of slopes for the whole search. The 2020 numbers are from <a href="https://arxiv.org/abs/2004.03063">Grechuk and Som-am</a>. This picture uses ordinary floating point and proves nothing. The bound 0.1023 rests on a certificate that a separate program checks in whole numbers, and on an argument that no mathematician has read yet.</p></details>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.1/three.min.js"></script>
+<script src="trace.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), T=TRACE, TAU=2*Math.PI, R=1/TAU, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), ease=x=>{x=clamp(x);return x*x*(3-2*x)}, mix=(a,b,t)=>a+(b-a)*t, ramp=(p,a,b)=>ease((p-a)/(b-a));
+
+// ---- The curves. u is the square's shift up and v its turn, both from the tightest arrangement.
+const disc=Array.from({length:96},(_,i)=>[R*Math.cos(TAU*i/96),R*Math.sin(TAU*i/96)]);
+const own=[disc,[[.25,0],[-.25,0]],...T.widths.map(w=>{const a=w/2,b=.25-w/2;return[[a,b],[-a,b],[-a,-b],[a,-b]]})];
+const put=(k,u,v)=>{if(!k)return disc;const z=T.z,i=k==1?0:3*k-4,sq=k==4,x=z[i],y=z[i+1]+(sq?u:0),a=k==1?0:z[i+2]+(sq?v:0),c=Math.cos(a),s=Math.sin(a);return own[k].map(([p,q])=>[x+c*p-s*q,y+s*p+c*q])};
+const base=[0,1,2,3].map(k=>put(k,0,0)), place=(u,v)=>[...base,put(4,u,v)];
+const turn=(a,b,c)=>(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);
+function hull(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const h=q=>{const o=[];for(const c of q){while(o.length>1&&turn(o[o.length-2],o[o.length-1],c)<=0)o.pop();o.push(c)}o.pop();return o};return[...h(p),...h(p.reverse())]}
+const shoe=p=>{let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-a[1]*b[0]}return s/2};
+const area=(u,v)=>shoe(hull(place(u,v).flat()));
+const poly=(h,u,v)=>{const b=place(u,v);return h.ids.map(([k,j])=>b[k][j])};
+const hero=T.ours[T.hero.box], H=T.hero.polygons.slice().sort((a,b)=>b.g[0]-a.g[0]);
+window.check={area,poly,shoe,T,H};
+
+// ---- The small picture
+const COL=['#2563a8','#c2410c','#0f7a5a','#8a3ea8','#a16207'], pts=p=>p.map(([x,y])=>x.toFixed(5)+','+(-y).toFixed(5)).join(' ');
+$('fig').innerHTML='<polygon id="hu" fill="#f2e3b3" stroke="#1f2933" stroke-width=".0035" stroke-linejoin="round"/>'+COL.map((c,i)=>`<polygon id="c${i}" fill="${i==4?c:'none'}" fill-opacity=".22" stroke="${c}" stroke-width="${i==4?.0045:.0025}" stroke-linejoin="round"/>`).join('')+'<polygon id="fo" fill="none" stroke="#d9381e" stroke-width=".0045" stroke-linejoin="round"/><g id="dots" fill="#d9381e"></g>';
+base.forEach((b,i)=>$('c'+i).setAttribute('points',pts(b)));
+function figure(u,v,follow){
+  $('c4').setAttribute('points',pts(put(4,u,v))); $('hu').setAttribute('points',pts(hull(place(u,v).flat())));
+  const f=follow==null?null:poly(H[follow],u,v); $('fo').setAttribute('points',f?pts(f):'');
+  $('dots').innerHTML=f?f.map((p,i)=>H[follow].ids[i][0]?`<circle cx="${p[0]}" cy="${-p[1]}" r=".008"/>`:'').join(''):'';
+  $('cap').textContent=f?'Red: the polygon that is followed':'Shape around all five: '+area(u,v).toFixed(4);
+}
+
+// ---- The scene. Ground: 6 by 6. Height: area above the target, times K.
+const SX=3/T.range[0], SZ=3/T.range[1], K=170, stage=$('stage');
+let gl; try{gl=new THREE.WebGLRenderer({antialias:true,powerPreference:'low-power'})}catch(e){$('read').textContent='This browser cannot show the 3D view (WebGL is off). The explanation below still works.'}
+if(gl){
+THREE.ColorManagement.enabled=false; gl.outputColorSpace=THREE.LinearSRGBColorSpace;
+gl.setPixelRatio(Math.min(devicePixelRatio,2)); gl.setClearColor('#0f343b'); stage.prepend(gl.domElement);
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(36,1,.02,100), left=new THREE.Group(), right=new THREE.Group(); scene.add(left,right);
+const LIGHT='vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));if(dot(n,cameraPosition-vW)<0.)n=-n;float l=.6+.4*max(0.,dot(n,normalize(vec3(-.35,.85,.4))));';
+
+// The landscape: contour lines every 0.001 of area
+const [hu,hv,hp,hq]=hero;
+function ground(u0,v0,ru,rv,N){const sp=new Float32Array((N+1)**2*3), si=[];
+for(let a=0,k=0;a<=N;a++)for(let c=0;c<=N;c++){const u=u0+ru*(2*a/N-1),v=v0+rv*(2*c/N-1);sp[k++]=u*SX;sp[k++]=area(u,v)-T.target;sp[k++]=v*SZ;
+  if(a<N&&c<N){const i=a*(N+1)+c;si.push(i,i+1,i+N+1,i+1,i+N+2,i+N+1)}}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(sp,3));g.setIndex(si);return g}
+const sg=ground(0,0,...T.range,150);
+const land=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{rise:{value:1},op:{value:.9}},
+  vertexShader:`uniform float rise;varying float vA;varying vec3 vW;void main(){vA=position.y;vec3 p=position;p.y*=${K}.*rise;vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader:`uniform float op;varying float vA;varying vec3 vW;void main(){${LIGHT}float c=vA*1000.+.3,f=abs(fract(c-.5)-.5)/fwidth(c),k=1.-clamp(f-.3,0.,1.);
+    vec3 col=mix(vec3(.45,.72,.74),vec3(.88,.96,.93),clamp(vA*70.,0.,1.))*l;gl_FragColor=vec4(mix(col,vec3(1.),k*.75),mix(op,min(1.,op+.35),k));}`});
+const seaL=new THREE.Mesh(sg,land()), seaR=new THREE.Mesh(sg,land()); seaN=new THREE.Mesh(ground(hu,hv,hp*4,hq*4,110),land()); seaL.renderOrder=seaR.renderOrder=seaN.renderOrder=3; left.add(seaL,seaN); right.add(seaR);
+
+// The target sheet
+const sheetGeo=new THREE.PlaneGeometry(6.5,6.5).rotateX(-Math.PI/2), tm=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false});
+const goalL=new THREE.Mesh(sheetGeo,tm), goalR=new THREE.Mesh(sheetGeo,tm), rim=new THREE.LineSegments(new THREE.EdgesGeometry(sheetGeo),new THREE.LineBasicMaterial({color:'#ffffff',transparent:true})), rimR=rim.clone();
+goalL.renderOrder=goalR.renderOrder=2; left.add(goalL,rim); right.add(goalR,rimR);
+
+// All boxes of one search in one mesh. Box i is looked at when now reaches i, and goes when both its halves are there.
+function blocks(list,tent){
+  const P=[],L=[],G=[],E=[],EL=[],put=(A,B,q,w,i,b)=>{A.push(q[0],q[1],q[2]);B.push(i,b[7]?1e9:b[8]+1,b[7]?1:0,w)};
+  list.forEach((b,i)=>{const[u,v,p,q,h,a,c]=b,lid=(s,t)=>[(u+s*p)*SX,h-T.target+(tent?-a*p*Math.abs(s)-c*q*Math.abs(t):a*p*s+c*q*t),(v+t*q)*SZ],g=.985,at=(s,t)=>lid(s*g,t*g);
+    const steps=tent?[-1,0,1]:[-1,1];
+    for(let x=0;x<steps.length-1;x++)for(let y=0;y<steps.length-1;y++){const A=at(steps[x],steps[y]),B=at(steps[x+1],steps[y]),C=at(steps[x+1],steps[y+1]),D=at(steps[x],steps[y+1]);for(const z of[A,C,B,A,D,C])put(P,L,z,1,i,b)}
+    const ring=tent?[[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]]:[[-1,-1],[1,-1],[1,1],[-1,1]];
+    ring.forEach((r,k)=>{const A=at(...r),B=at(...ring[(k+1)%ring.length]),A0=[A[0],0,A[2]],B0=[B[0],0,B[2]];for(const z of[A,B,B0,A,B0,A0])put(P,L,z,0,i,b);for(const z of[A,B])put(E,EL,z,1,i,b)})});
+  const make=(p,l)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('life',new THREE.Float32BufferAttribute(l,4));return g};
+  const un={now:{value:0}}, vs=`attribute vec4 life;uniform float now;varying vec3 vW;varying float vH;varying vec4 vL;void main(){vL=life;vec3 p=position;vH=p.y;p.y*=${K}.*smoothstep(-.1,.7,now-life.x);vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    cut='uniform float now;varying vec3 vW;varying float vH;varying vec4 vL;void main(){if(now<vL.x||now>=vL.y)discard;';
+  const m=new THREE.Mesh(make(P,L),new THREE.ShaderMaterial({uniforms:un,side:THREE.DoubleSide,vertexShader:vs,fragmentShader:cut+LIGHT+'vec3 c=vL.z>.5?vec3(.95,.82,.47):vH<0.?vec3(.93,.29,.16):vec3(1.,.62,.49);gl_FragColor=vec4(c*l,1.);}'}));
+  const e=new THREE.LineSegments(make(E,EL),new THREE.ShaderMaterial({uniforms:un,vertexShader:vs,fragmentShader:cut+'gl_FragColor=vec4(vL.z>.5?vec3(.42,.33,.1):vec3(.5,.1,.04),1.);}'}));
+  m.frustumCulled=e.frustumCulled=false; const g=new THREE.Group(); g.add(m,e); g.now=un.now; return g;
+}
+const ours=blocks(T.ours,false), tents=blocks(T.fixed,true); left.add(tents); right.add(ours);
+
+// The one box looked at closely: two polygon sheets and their floors
+const near=new THREE.Group(); left.add(near); const M=24;
+function patch(f,col,op,r,dw=true){const q=new Float32Array((M+1)**2*3),x=[];let k=0;for(let a=0;a<=M;a++)for(let c=0;c<=M;c++){const u=hu+hp*r*(2*a/M-1),v=hv+hq*r*(2*c/M-1);q[k++]=u*SX;q[k++]=f(u,v)-T.target;q[k++]=v*SZ;if(a<M&&c<M){const i=a*(M+1)+c;x.push(i,i+1,i+M+1,i+1,i+M+2,i+M+1)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(q,3));g.setIndex(x);
+  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,uniforms:{op:{value:op},col:{value:new THREE.Color(col)}},vertexShader:`varying vec3 vW;varying float vH;void main(){vec3 p=position;vH=p.y;p.y*=${K}.;vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader:`uniform float op;uniform vec3 col;varying vec3 vW;varying float vH;void main(){${LIGHT}gl_FragColor=vec4((vH<0.?vec3(.93,.29,.16):col)*l,op);}`}));m.renderOrder=4;m.material.depthWrite=dw;near.add(m);return m}
+const floor=(v,a,b)=>(x,y)=>v+a*(x-hu)+b*(y-hv), flo=H.map(h=>floor(h.v,...h.g));
+const sheets=H.map(h=>patch((u,v)=>shoe(poly(h,u,v)),'#f6dd8c',.8,1.7,false)), lids=flo.map(f=>patch(f,'#ffb59e',.92,1)), avg=patch(flo[0],'#f3d36f',.96,1);
+const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2*hp*SX,2*hq*SZ).rotateX(-Math.PI/2)),new THREE.LineBasicMaterial({color:'#ffffff'})); edge.position.set(hu*SX,.004,hv*SZ); near.add(edge);
+let mixed=-1; function setMix(w){if(w===mixed)return;mixed=w;const p=avg.geometry.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)/SX,v=p.getZ(i)/SZ;p.setY(i,mix(flo[0](u,v),flo[1](u,v),w)-T.target)}p.needsUpdate=true}
+const lowest=f=>Math.min(...[-1,1].flatMap(s=>[-1,1].map(t=>f(hu+s*hp,hv+t*hq))));
+
+const ball=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),new THREE.MeshBasicMaterial({color:'#ff7a59'})), stick=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,1,0)]),new THREE.LineBasicMaterial({color:'#ff7a59'}));
+ball.renderOrder=stick.renderOrder=6; left.add(ball,stick);
+
+// ---- Labels, each fixed to a place in the scene
+const tags={}; for(const[k,t]of Object.entries({goal:'target 0.1023',low:'lowest found 0.1024',slide:'square slides up →',turn:'square turns →',a:'fixed slopes: 871 boxes',b:'sharper floor: 41 boxes'})){const e=document.createElement('div');e.className='tag';e.textContent=t;stage.append(e);tags[k]=e}
+const tmp=new THREE.Vector3();
+function tag(k,on,g,x,y,z){const e=tags[k];e.style.opacity=on;if(on<.02)return;tmp.set(x,y,z).applyMatrix4(g.matrixWorld).project(cam);const w=e.offsetWidth,px=clamp((tmp.x+1)/2*W-w/2,8,W-w-8),py=clamp((1-tmp.y)/2*Ht,0,Ht-22);e.style.transform=`translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`}
+
+// ---- The story. Everything drawn is a function of the step and the place p in it, so any moment can be shown at once.
+const names=['Landscape','Target','Fixed slopes','One polygon','Real slopes','Average','Sharper floor','Side by side'], len=[11,9,17,11,8,14,12,12], sum=len.reduce((a,b)=>a+b), start=len.map((_,i)=>len.slice(0,i).reduce((a,b)=>a+b,0));
+$('steps').innerHTML=names.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('');
+const views=[[0,.6,0,13.5,.62,.62],[0,.5,0,12.5,.35,.13],[0,.3,0,14.3,.55,.72],[hu*SX,.25,hv*SZ,2.9,.42,.5],[hu*SX,.1,hv*SZ,2.1,.3,.42],[hu*SX,.1,hv*SZ,2.1,.3,.42],[0,.3,0,14.3,.55,.72],[0,.3,0,17.5,.35,.72]];
+const say=[...$('say').children], fmt=x=>x.toLocaleString('en');
+let W=1,Ht=1,time=0,playing=false,view=null,yaw=0,pitch=0,step=-1,shown=0;
+function boxesAt(list,now){let done=0,n=Math.min(list.length,Math.floor(now)+1);for(let i=0;i<n;i++)if(list[i][7])done++;return[Math.max(n,0),done]}
+function draw(dt){
+  let s=start.findLastIndex(x=>time>=x); const p=(time-start[s])/len[s];
+  if(s!==step){step=s;say.forEach((d,i)=>d.hidden=i!==s);[...$('steps').children].forEach((b,i)=>{i===s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});const b=$('steps').children[s];$('steps').scrollTo({left:b.offsetLeft-$('steps').offsetLeft-60})}
+  const close=s>2&&s<6, both=s===7, tall=W/Ht<1.15;
+  // where the two landscapes stand
+  left.visible=s!==6; right.visible=s>5; const o=both?3.9:0; tall?(left.position.set(0,0,-o),right.position.set(0,0,o)):(left.position.set(-o,0,0),right.position.set(o,0,0));
+  seaL.material.uniforms.rise.value=s?1:ramp(p,0,.22); seaL.material.uniforms.op.value=[.92,.8,mix(.8,.16,ramp(p,0,.08)),.34,.14,.1,0,.1][s]; seaR.material.uniforms.op.value=both?.1:.16; seaL.visible=!close; seaN.visible=close; seaN.material.uniforms.op.value=s===3?.42:s===4?.2:.12; $('inset').style.visibility=s===2||s>5?'hidden':'';
+  const g=s?1:0; tm.opacity=s===1?.34*ramp(p,0,.2):g*.2; rim.material.opacity=s===1?ramp(p,0,.2):g;
+  tents.visible=s===2||both; tents.now.value=s===2?(p<.35?p/.35*7:mix(7,T.fixed.length,Math.pow(clamp((p-.35)/.58),2))):1e6;
+  ours.now.value=s===6?(p<.45?p/.45*8:mix(8,T.ours.length,clamp((p-.45)/.45))):1e6;
+  // the close look
+  near.visible=close; sheets[0].visible=s===3||s===4; sheets[0].material.uniforms.op.value=s===3?.8*ramp(p,.12,.3):mix(.8,.28,ramp(p,0,.3)); sheets[1].visible=false;
+  const w=H[1].weight, m=s===5?ramp(p,.42,.8):0; setMix(m*w);
+  lids[0].visible=s===4||(s===5&&p<.42); lids[0].material.uniforms.op.value=s===4?.92*ramp(p,.12,.35):.92;
+  lids[1].visible=s===5; lids[1].material.uniforms.op.value=.92*ramp(p,.08,.26)*(1-ramp(p,.42,.55)*.82); lids[1].material.depthWrite=m===0; avg.visible=s===5&&p>=.42;
+  // the placement that is shown in the small picture
+  let u=0,v=0,f=null; if(s===0){const q=ramp(p,.2,.3)*(1-ramp(p,.9,1));u=.045*Math.sin(p*13)*q;v=.3*Math.sin(p*8.3+.6)*q}
+  if(s>2&&s<6){f=s===5&&p>.08&&p<.42?1:0;const c=p*(s===3?12:9);u=hu+hp*1.5*Math.sin(c);v=hv+hq*1.5*Math.cos(c*.7)} if(s===5&&p>=.42)f=null;
+  figure(u,v,f); const b=s===0||s===1||s===3; ball.visible=stick.visible=b;
+  if(b){const y=(s===3?shoe(poly(H[0],u,v)):area(u,v))-T.target,h=y*K*(s?1:ramp(p,0,.22));ball.position.set(u*SX,h,v*SZ);ball.scale.setScalar(s===3?.018:.085);stick.position.set(u*SX,0,v*SZ);stick.scale.y=Math.max(h,.001)}
+  // the line of numbers
+  let r=''; const count=(l,n)=>{const[a,d]=boxesAt(l,n);return`<b>${fmt(a)}</b> boxes looked at, <b>${fmt(d)}</b> done`}, off=x=>`<b class="${x>0?'':'bad'}">${Math.abs(x).toFixed(5)} ${x>0?'above':'below'}</b> the target`;
+  if(s===0)r=`Area here: <b>${area(u,v).toFixed(4)}</b>`; if(s===1)r='Only <b>0.0001</b> of room at the lowest point';
+  if(s===2)r=count(T.fixed,tents.now.value); if(s===6)r=count(T.ours,ours.now.value); if(both)r='Both have shown the same thing';
+  if(s===3){r=`Shape: <b>${area(u,v).toFixed(5)}</b><br>Polygon: <b>${shoe(poly(H[0],u,v)).toFixed(5)}</b>`}
+  if(s===4)r='Lowest corner of the floor: '+off(lowest(flo[0])-T.target); if(s===5)r=(p<.42?'Second floor, lowest corner: '+off(lowest(flo[1])-T.target):`${Math.round((1-m*w)*100)}% of one, ${Math.round(m*w*100)}% of the other<br>Lowest corner: `+off(lowest((x,y)=>mix(flo[0](x,y),flo[1](x,y),m*w))-T.target));
+  if($('read').innerHTML!==r)$('read').innerHTML=r;
+  // the camera follows the step, and keeps what the viewer has turned
+  const goal=views[s].slice(), fit=tall?(both?1.62:close?1.45:1.62):both?Math.max(1,1.75/(W/Ht)):Math.max(1,1.45/(W/Ht)); goal[3]*=fit; if(s===0||both)goal[4]+=Math.sin(time*.12)*.18; if(tall&&both)goal[5]=.95;
+  const k=!view||!dt||still?1:1-Math.exp(-dt*2.6); view=view?view.map((x,i)=>mix(x,goal[i],k)):goal;
+  const[x,y,z,d]=view,a=view[4]+yaw,e=clamp(view[5]+pitch,-.25,1.5); cam.position.set(x+d*Math.cos(e)*Math.sin(a),y+d*Math.sin(e),z+d*Math.cos(e)*Math.cos(a)); cam.lookAt(x,y,z); const ins=s===2||s>5?0:1; cam.setViewOffset(W,Ht,tall?0:ins*.07*W,-(tall?.05:.06)*Ht,W,Ht); cam.updateMatrixWorld(); scene.updateMatrixWorld();
+  gl.render(scene,cam);
+  tag('goal',s===1?ramp(p,.1,.3):close?1:0,left,close?(hu+hp*1.25)*SX:3.2,0,close?(hv+hq*1.2)*SZ:3.2); tag('low',s===1?ramp(p,.3,.45):0,left,0,.75,0);
+  tag('slide',s===0?1:0,left,0,-.1,3.7); tag('turn',s===0?1:0,left,3.8,-.1,0); tag('a',both?1:0,left,0,-.2,tall?3.6:4.4); tag('b',both?1:0,right,0,-.2,tall?3.6:4.4);
+  $('time').value=time/sum*1000;
+}
+const size=()=>{W=stage.clientWidth;Ht=stage.clientHeight;gl.setSize(W,Ht,false);cam.aspect=W/Ht;cam.updateProjectionMatrix();draw(0)}; new ResizeObserver(size).observe(stage);
+const set=on=>{playing=on;$('play').textContent=on?'Pause':time>=sum-.05?'Replay':'Play'};
+const go=t=>{time=clamp(t,0,sum-.001);if(!playing){set(false);draw(0)}};
+let last=0; function tick(t){const dt=Math.min(.1,(t-last)/1000);last=t;if(playing){time+=dt;if(time>=sum-.02){time=sum-.02;set(false)}}if(playing||performance.now()<shown)draw(dt);requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(time>=sum-.05){time=0;view=null}set(!playing)}; $('time').oninput=e=>{shown=performance.now()+2500;go(e.target.value/1000*sum)};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;shown=performance.now()+2500;if(playing)time=start[i];else go(start[i]+len[i]*.96)};
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);stage.onpointermove=m=>{yaw-=m.movementX*.006;pitch=clamp(pitch+m.movementY*.005,-1,1);if(!playing)draw(0)}}; stage.onpointerup=stage.onpointercancel=()=>{stage.onpointermove=null};
+addEventListener('keydown',e=>{if(e.target.matches('button,summary,a'))return;if(e.key===' '){e.preventDefault();$('play').click()}});
+window.check.go=t=>{set(false);view=null;go(t)}; window.check.start=start; window.check.len=len;
+size(); time=still?len[0]*.5:0; set(!still); draw(0); requestAnimationFrame(t=>{last=t;tick(t)});
+}
+}
+</script>
+</body>
+</html>
