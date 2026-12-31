@@ -41,7 +41,7 @@ sources:
     relationship: other
     note: >-
       The hexagon, the tree of cases and the idea of its proof were found with AI tools in another repository of the same maintainer (closed-worm-criterion, TWO.md), which is not published elsewhere and which no mathematician
-      has read. Nothing here relies on it: the proof is complete in this repository. Smaller covers are claimed there. They are not proved in Lean and are not claimed here. No published cover smaller than that of the 2018 paper below
+      has read. Nothing here relies on it: the proof is complete in this repository. Smaller covers are claimed there. One of them, made larger to an area less than 0.107, is proved in Lean in this repository too (ConvexCover.exists_area_lt_five_circuits), and is not a main result here. The others are not proved in Lean and are not claimed here. No published cover smaller than that of the 2018 paper below
       was found in searches of the web, arXiv and OpenAlex on 2026-12-31. Its author has not been asked.
   - title: "A convex cover for closed unit curves has area at least 0.1"
     authors:
@@ -87,8 +87,8 @@ status:
     Formalized: both results in full, from the definition of a closed curve of length 1 (continuous, closed, variation 1). For the lower bound this includes the lengths of the three curves, the reduction by isometries, the area of a polygon
     that winds once, the bound over a box, and the check of the certificate. For the cover it includes when a turned curve can be shifted into the hexagon, the facts about the support function, the six conditions, the error of each sine,
     the check of the certificate, and the area of the hexagon. Each result has its own Challenge, Solution and Comparator configuration. The repository also proves a weaker upper bound, 0.10996, by another
-    argument. Not formalized: the bound 0.1023 that the same repository argues for on paper with
-    a separate program, any cover of area under 0.1075, covers with no reflections, and covers that are not convex.
+    argument, and a stronger one, 0.107, by the same argument with cuts that are not parallel (ConvexCover.exists_area_lt_five_circuits, with lean/comparator-five-circuits.json). The stronger one is not among the main results below. Not formalized: the bound 0.1023 that the same repository argues for on paper with
+    a separate program, the cover of area 0.1065942 that the sister repository closed-worm-criterion claims, covers with no reflections, and covers that are not convex.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
