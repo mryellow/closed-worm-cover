@@ -14,6 +14,8 @@ Lean 4.36.0-rc2 accepts the proof with no `sorry`. It depends on `propext`, `Cla
 
 The set is a hexagon: a parallelogram with an angle of 87.5° and two opposite corners cut by lines that are not parallel. Its area is 0.1069936. It is the hexagon of `STRIP.md` of the sister repository [closed-worm-criterion](https://github.com/mryellow/closed-worm-criterion), made larger. The tree of cases is from `spikes/0010-lean-strip`.
 
+![The hexagon with five closed curves in it, and the parallelogram that it is cut from](images/hexagon107.svg)
+
 **What it rests on.** Lean's kernel, those three axioms, and that `lean/ChallengeFiveCircuits.lean` (37 lines) says what is meant. The certificate, the programs that make it and write its files, and the authors are not trusted.
 
 **What it does not say.** It is not the least area. It says nothing of covers with no reflections. The cover of area 0.1065942 of the sister repository is not proved in Lean.

@@ -7,7 +7,7 @@ The exact answer is not known. The best published lower bound found is 0.1. This
 argument on paper and a computer check of 61 million cases. It also holds five covers smaller than the best published one found. The smallest of them, of area under 0.107, is proved in Lean.
 The smallest cover we know of, 0.1065942, is in the sister repo [closed-worm-criterion](https://github.com/mryellow/closed-worm-criterion). It is not proved in Lean.
 
-![The hexagon of area less than 0.1075 with five closed curves in it, and the parallelogram that it is cut from](docs/images/hexagon.svg)
+![The hexagon of area less than 0.107 with five closed curves in it, and the parallelogram that it is cut from](docs/images/hexagon107.svg)
 
 | Bound | Value | Source |
 |---|---|---|
@@ -45,9 +45,11 @@ For 0.10996 the tree is small enough to be part of a Lean proof.
 
 ![The pentagon of area less than 0.10996 with five closed curves in it, and the smaller pentagon of area 0.107752](docs/images/pentagon.svg)
 
-The hexagon of area less than 0.1075, in the picture at the top, has a tree of only 6,750 cases, against 59,092. Each case adds up facts about the width of a curve in 144 directions, and shows that a curve which does not fit is longer than 1. The argument is in [`docs/0010_LEAN_TWO_CUTS.md`](docs/0010_LEAN_TWO_CUTS.md).
+The hexagon of area less than 0.1075 has a tree of only 6,750 cases, against 59,092. Each case adds up facts about the width of a curve in 144 directions, and shows that a curve which does not fit is longer than 1. The argument is in [`docs/0010_LEAN_TWO_CUTS.md`](docs/0010_LEAN_TWO_CUTS.md).
 
-The hexagon of area less than 0.107 is cut by two lines that are not parallel. The same argument, with other cases, needs 23,858 of them: [`docs/0012_LEAN_FIVE_CIRCUITS.md`](docs/0012_LEAN_FIVE_CIRCUITS.md).
+![The hexagon of area less than 0.1075 with five closed curves in it, and the parallelogram that it is cut from](docs/images/hexagon.svg)
+
+The hexagon of area less than 0.107, in the picture at the top, is cut by two lines that are not parallel. The same argument, with other cases, needs 23,858 of them: [`docs/0012_LEAN_FIVE_CIRCUITS.md`](docs/0012_LEAN_FIVE_CIRCUITS.md).
 
 ## Where the two bounds meet
 
