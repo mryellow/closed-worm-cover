@@ -21,9 +21,13 @@ Numbered gaps. Numbers are never reused; a closed item stays, marked closed, wit
    the result is published it needs a place of its own.
 9. **Open.** The Lean proof (`docs/0006_LEAN_RESULT.md`) stops at 0.1004. The authors of the 2020 paper give numerical evidence that its three
    curves cannot go significantly beyond 0.10044. More needs a second rectangle or a square. With one square, 0.1010 took forty times the boxes in the older search.
-10. **Open.** Nothing has been submitted to the Palomar registry, as far as is recorded here. This repo and the sister repo are public (seen 2027-01-01).
+10. **Open.** The lower bound 0.1004 was submitted to the Palomar registry on 2026-12-31, at commit `4d1e5b7`. The mechanical check passed. The automated review of 2027-01-02 found one problem, which blocks registration: `original-proof` in `lean/formalization.yaml` for results that come from `TWO.md`.
+   The registry reads the sources as one list for the whole file: with one `original-proof` in it, no source may be `adapts`. So the list has no `original-proof` since 2027-01-02, and names the 2020 paper, `TWO.md` and `STRIP.md` as `adapts`. Each note says what was made here.
+   Next: submit the corrected commit as a new submission, with the Palomar ID left blank. The owner meant to submit a second configuration too, but both links open the one for 0.1004. No run for another configuration was found in the registry's public runs up to 2027-01-02 (runs after 23:00 UTC on 2026-12-31 were read only if they took over 20 minutes).
+   **One at a time:** by the registry's server code (commit `dab748d`), a new submission from a repo that has one in progress can only be started by withdrawing that one, although its policy asks for one submission for each configuration. So register one before the next is submitted, or ask in their Zulip channel. All three need the corrected commit. The links to a submission work like passwords: keep them out of this repo.
+   This repo and the sister repo are public (seen 2027-01-01).
    The registry's own workflow passed on GitHub for commit `1f1a88f` on 2026-12-31, for both 0.1004 and 0.1075 ([run](https://github.com/mryellow/closed-worm-cover/actions/runs/52968320302)). Both include the second kernel, `con-ron`.
-   `lean/formalization.yaml` was corrected after that commit, so wait for the workflow to pass on the new one, and submit that one.
+   It passed for all three theorems on commit `4d1e5b7` ([run](https://github.com/mryellow/closed-worm-cover/actions/runs/53037235043)).
    Still to do: read the reports of the runs for warnings (they need a GitHub sign-in), and the owner confirms how they stand to the work. The author's name in `lean/formalization.yaml` is the one of the owner's earlier project.
    One submission for each comparator configuration: `lean/comparator.json` for 0.1004, `lean/comparator-two-cuts.json` for 0.1075 and `lean/comparator-five-circuits.json` for 0.107 (item 17), with the project directory `lean`.
    The registry asks a `module` header of every `.lean` file in the repo, those of the spikes included.
@@ -41,5 +45,5 @@ Numbered gaps. Numbers are never reused; a closed item stays, marked closed, wit
    **What does work there:** the proof of `docs/0010` with cuts that are not parallel. By it a cover of area less than 0.107 is proved in Lean since 2026-12-31 (`docs/0013_LEAN_FIVE_CIRCUITS_RESULT.md`), from 23,858 leaves. A smaller area was not tried. The number of leaves depends on the program's choices by a fifth or more.
    Its tree is in the spike's `certificates/107.xz`, on this machine only. The numbers of the leaves are in `lean/FiveCircuits/Certificate/`, so the tree is needed only to write those files again.
    The tree for 0.107046 of the same repo is not needed any more.
-17. **Open.** The cover of area less than 0.107 is a main result in `lean/formalization.yaml` since 2027-01-01, beside the one of 0.1075, and has its own run in the registry's workflow, by the owner's decision. That run has not been made yet.
-   The registry's second kernel, `con-ron`, was not run on it. Times measured on the laptop do not tell whether it fits the registry's limit, because the machine was overloaded: only a run of the workflow would tell.
+17. **Open.** The cover of area less than 0.107 is a main result in `lean/formalization.yaml` since 2027-01-01, beside the one of 0.1075, and has its own run in the registry's workflow, by the owner's decision. That run passed on commit `4d1e5b7`, in 3 hours 10 minutes (item 10), so the proof fits the limit of the workflow on GitHub.
+   Its report was not read, so what `con-ron` said there is not recorded.

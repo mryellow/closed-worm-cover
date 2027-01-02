@@ -28,29 +28,6 @@ classification:
   msc2020: ["52A38", "52C15"]
 
 sources:
-  - title: >-
-      The lower bound 0.1004 for the area of a convex cover of the closed curves of length 1, first presented in this formalization
-    type: original-proof
-    relationship: other
-    note: >-
-      The statement with 0.1004 and its proof are first presented here. The curves, and the search over boxes of positions, are those of the 2020 paper below. That paper
-      proves 0.1, and gives informal numerical evidence that its three curves cannot go significantly beyond 0.10044. No better published lower
-      bound was found in searches of the web, arXiv, Semantic Scholar and OpenAlex on 2026-12-29. The authors of the 2020 paper have not been asked.
-  - title: >-
-      A convex cover of the closed curves of length 1 with area less than 0.1075, first proved in this formalization
-    type: original-proof
-    relationship: other
-    note: >-
-      The hexagon, the tree of cases and the idea of its proof were found with AI tools in another repository of the same maintainer (closed-worm-criterion, TWO.md), which is not published elsewhere and which no mathematician
-      has read. Nothing here relies on it: the proof is complete in this repository. Smaller covers are claimed there. One of them, made larger, is the cover of area less than 0.107 below. The others are not proved in Lean and are not claimed here. No published cover smaller than that of the 2018 paper below
-      was found in searches of the web, arXiv and OpenAlex on 2026-12-31. Its author has not been asked.
-  - title: >-
-      A convex cover of the closed curves of length 1 with area less than 0.107, first proved in this formalization
-    type: original-proof
-    relationship: other
-    note: >-
-      The hexagon is one of area 0.1065942 from the same other repository (closed-worm-criterion, STRIP.md), made larger. It was found with AI tools, and no mathematician has read it. The proof given there is not used. The proof here is that of the cover
-      of area less than 0.1075, with cuts that are not parallel and a tree of cases found in this repository. It is complete in this repository. The searches for a smaller published cover are those of the entry above.
   - title: "A convex cover for closed unit curves has area at least 0.1"
     authors:
       - "Bogdan Grechuk"
@@ -58,11 +35,36 @@ sources:
     id: "arXiv:2004.03063v1"
     type: paper
     location: "https://arxiv.org/abs/2004.03063"
-    relationship: background
+    relationship: adapts
     note: >-
-      The published lower bound, the choice of circle, segment and rectangle (0.1727 by 0.3273), and the method of a search over boxes. Its bounds over a box are
-      not used here.
+      For the lower bound 0.1004 (ConvexCover.area_gt). From the paper: the choice of circle, segment and rectangle (0.1727 by 0.3273), and the method of a search over boxes of positions. It
+      proves 0.1, and gives informal numerical evidence that its three curves cannot go significantly beyond 0.10044. Made in this repository: the statement with 0.1004, the bounds over a box, the certificate and the proof in Lean. The paper's own bounds over a box are
+      not used. No better published lower bound than 0.1 was found in searches of the web, arXiv, Semantic Scholar and OpenAlex on 2026-12-29. The authors have not been asked.
     author_endorsement: not-contacted
+  - title: "Two corners cut: area 0.107474, with no centre (TWO.md of the repository closed-worm-criterion)"
+    authors:
+      - "Mr-Yellow"
+    id: "https://github.com/mryellow/closed-worm-criterion/blob/40c54b085a601620c8b87cb1c8f2a0d5aa695033/TWO.md"
+    type: other
+    location: "https://github.com/mryellow/closed-worm-criterion/blob/40c54b085a601620c8b87cb1c8f2a0d5aa695033/TWO.md"
+    relationship: adapts
+    note: >-
+      For the cover of area less than 0.1075 (ConvexCover.exists_area_lt_two_cuts). The result was first presented there, in another repository of the same maintainer. From it: the hexagon, of area 0.1074735, the tree of 6,750 cases, and the idea of looking at a turn and its half turn together.
+      It was found with AI tools, is checked there by programs that are not in Lean, and has not been read by a mathematician. Made in this repository: the proof in Lean, which is complete here and does not rely on that document. It differs in two ways. A bound on a sum of the support function over
+      equally spaced angles takes the place of Cauchy's formula, and the check is in whole numbers, with a proved bound on the error of each sine. The proof for the cover of area less than 0.107 is a changed form of this one, for cuts that are not parallel. It looks at one angle at a time, without the idea of the half turn.
+      No published cover smaller than that of the 2018 paper below was found in searches of the web, arXiv and OpenAlex on 2026-12-31. Its author has not been asked.
+    author_endorsement: participated
+  - title: "One proof for any polygon with two parallel sides: area 0.1065942 (STRIP.md of the repository closed-worm-criterion)"
+    authors:
+      - "Mr-Yellow"
+    id: "https://github.com/mryellow/closed-worm-criterion/blob/1d8a6e10654c51685697fe854fa05f2b6a049621/STRIP.md"
+    type: other
+    location: "https://github.com/mryellow/closed-worm-criterion/blob/1d8a6e10654c51685697fe854fa05f2b6a049621/STRIP.md"
+    relationship: adapts
+    note: >-
+      For the cover of area less than 0.107 (ConvexCover.exists_area_lt_five_circuits). From it: the hexagon, made larger here in one ratio, to area 0.1069936. The document claims the smaller area 0.1065942. That claim is not proved in Lean and is not made here. It was found with AI tools, and no mathematician has read it.
+      Its proof is not used: the proof here is a changed form of the one for 0.1075. Made in this repository: the tree of 23,858 cases and the proof in Lean, which is complete here and does not rely on that document.
+    author_endorsement: participated
   - title: "A smaller cover for closed unit curves"
     authors:
       - "Wacharin Wichiramala"
